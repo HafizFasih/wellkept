@@ -1,0 +1,34 @@
+---
+title: "Hooks"
+description: "Which scripts run by themselves on Claude Code's events, and how long Claude waits for them."
+dashboard: "/inventory/?section=hook"
+---
+
+<Note title="What is a hook?">
+  A command that Claude Code runs by itself at a certain moment.
+
+  **Example:** Mia often misses that Claude is waiting for her answer. She adds a hook that plays a sound at that moment. Claude doesn't have to remember it: the hook runs every time.
+
+  **Good to know:** A hook can do anything on your computer that you can do, such as deleting files. Only add one if you know what it does.
+
+  **How to make one:** Ask Claude, in your own words:
+
+  ```text
+  Add a hook that plays a sound when you need my answer.
+  ```
+</Note>
+
+Every command Claude runs on Elif's computer takes a moment longer than it should. Months ago she added a hook that starts with `npx`, and Claude waits for it each time. She had forgotten it exists.
+
+## What it does
+
+- **Everywhere** or **Some projects:** a switch splits the hooks that run in every project from those of some projects.
+- Lists every hook by the name of its script, and says in plain words when it runs, such as before a command.
+- **Its note**, on a hook's page: what its author wrote at the top of the script. Many scripts have none. wellkept doesn't guess what a script does.
+- The exact command, the event and the file it is in are on the same page.
+- Shows how long a hook takes, from the times Claude Code saved in your chats. Claude Code saves a time only when a hook prints something, fails or hits its time limit, so some have none. For those, you see how long its program alone takes to start.
+- Says how often your hooks stopped Claude, apart from your guards.
+- Marks a hook whose script is missing, that is slow, that starts with `npx`, or calls another computer on every run.
+- **Remove hook** takes that one hook out of its settings file. Everything else in the file stays, and there is Undo.
+
+wellkept never runs your hooks to test them, because a hook can change something. It only runs its own [guards](/inventory/guards).

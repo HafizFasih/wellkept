@@ -1,0 +1,1 @@
+{"parentUuid": null, "isSidechain": false, "type": "user", "uuid": "04369001-0000-4000-8000-000000000000", "timestamp": "2026-12-01T10:03:00Z", "cwd": "/home/user/projects/wellkept", "sessionId": "aaaa1111-0000-4000-8000-000000000001", "version": "2.1.355", "gitBranch": "main", "message": {"role": "user", "content": "subagentword task"}}

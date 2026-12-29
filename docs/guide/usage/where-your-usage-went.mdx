@@ -1,0 +1,31 @@
+---
+title: "Where your usage went"
+description: "Which project, chat and turn used the most, and why, in plain words."
+dashboard: "/usage/"
+---
+
+<Note title="What is a token?">
+  A small piece of text, often a short word or a part of a longer one, and the unit in which your usage is counted.
+
+  **Example:** Rosa asks a one-line question at the end of a very long chat. Claude reads the whole chat again before it answers. So the small question costs far more tokens than the same one in a new chat.
+
+  **Good to know:** Text that Claude writes costs the most. Text it reads again soon after costs much less than new text.
+
+  **How to use fewer tokens:** Start with an empty chat when you begin a new task. Type:
+
+  ```text
+  /clear
+  ```
+</Note>
+
+Mei is at her limit again. She asked maybe twenty small questions today. The page shows that one chat from Monday took most of it: she kept using the same chat for everything, so Claude read all of it again before each small answer.
+
+## What it does
+
+- Shows the share of each project for today, the last 7 days or your own dates. Open a project to see its chats, and a chat to see the messages that used the most.
+- Sorts projects and chats by "Most usage", "Latest" or "A–Z". Latest means last used in the period you chose.
+- Says why, from fixed rules: a long chat, a break after which everything loads again, helpers, work that started by itself, big instruction files, a model changed in the middle, high effort.
+- Gives a step to take for each problem.
+- Weighs shares by Anthropic's API prices, because writing costs more than reading the same text again.
+
+It can't show what is left of your plan: Claude Code doesn't save that. A deleted chat takes its usage with it. Dollar amounts show only if you have ccusage installed.

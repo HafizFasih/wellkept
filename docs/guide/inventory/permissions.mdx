@@ -1,0 +1,37 @@
+---
+title: "Permissions"
+description: "Every allow, ask and deny rule in one list, with the ones that can never work."
+dashboard: "/inventory/?section=permission"
+---
+
+<Note title="What is a permission rule?">
+  A rule that says what Claude may do, must ask you about, or may never do.
+
+  **Example:** Claude asks Ben every time before it tests his app. He picks "Yes, and don't ask again". Claude Code saves that as a rule and stops asking about that command in this project.
+
+  **Good to know:** If two rules disagree, the stricter one wins. "Never" beats "ask", and "ask" beats "allow".
+
+  **How to add one:** Type this in Claude Code. It shows your rules and lets you add or remove one.
+
+  ```text
+  /permissions
+  ```
+</Note>
+
+Daniel allowed a command, and Claude Code still blocks it. He looks at the rule again and again, and it's correct. The reason is in another file: a deny rule from last year, and deny always wins.
+
+## What it does
+
+- **Everywhere** or **Some projects:** a switch splits the rules that count in every project from those of one project.
+- Puts the rules from all settings files in one list, in the order Claude Code looks at them: deny beats ask, and ask beats allow, whichever file they are in.
+- Marks a rule that can never match, or that a stronger rule always beats. It names that rule and its file.
+- Says when a rule isn't needed, because a wider one already covers it.
+- Names the chats that ran without permission checks this week.
+
+- **Turn off** and **Remove** are on a rule's page. You see the exact change first, and you can undo it. A rule that is off stays in the same settings file and does nothing until you click **Turn on**. Open chats follow within a few seconds.
+- Asks for a tick before it takes away a deny or ask rule, because that rule protects you.
+- Says when another rule still does the same, so you know that nothing changes.
+
+A rule in a project's shared `settings.json` can be removed, but not turned off: that file belongs to your whole team. Your organisation's rules can't be changed here. To add a rule, use `/permissions` in Claude Code.
+
+This section can't show rules from the Windows registry, from your organisation's server or from the command line.

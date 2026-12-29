@@ -1,0 +1,14 @@
+---
+title: "Keep Claude on your rules"
+description: "Make sure your rules are loaded, and stop the slips that matter most."
+---
+
+Jonas wrote "always use pnpm" in his project's rules. Claude keeps running npm. There are two possible reasons: the file is never loaded, or Claude read the rule long ago and slipped. They need different fixes.
+
+## In this order
+
+1. **[What loads](/inventory/what-loads):** check that Claude reads the file with your rules at all.
+2. **[Instruction files](/inventory/instruction-files):** put the rules right, with Undo.
+3. **[Guards](/inventory/guards):** for the few rules that must hold, stop the command itself.
+4. **[Permissions](/inventory/permissions):** find rules that can never work.
+5. **[Notes](/memory/notes):** correct or delete what Claude remembers wrongly.

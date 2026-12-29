@@ -1,0 +1,29 @@
+---
+title: "Commands"
+description: "Your own slash commands, and the prompt behind each one."
+dashboard: "/inventory/?section=command"
+---
+
+<Note title="What is a command?">
+  A saved message that you send by typing `/` and its name.
+
+  **Example:** Every Friday, Omar asks Claude for the same summary of his week. He saved that long message as a command. Now he types `/week` and Claude starts.
+
+  **Good to know:** Claude can also use a command without you typing it. Skills now do the same job and can do more, but your old commands keep working.
+
+  **How to make one:** Make a skill. You start it with `/` and its name too, and it appears under Skills. Ask Claude:
+
+  ```text
+  Create a personal skill called week that sums up what I did this week.
+  ```
+</Note>
+
+Hugo types `/ship` many times a day. Lately it does something odd at the end, and he no longer knows what he wrote in there. He opens it, reads the last line and takes it out.
+
+## What it does
+
+- Lists your own slash commands and a project's commands. The text of the file is the prompt that the command sends. A switch splits them into **Everywhere** and **Some projects**.
+- Opens the whole text.
+- **Edit** and delete, for your own commands. A deleted command goes to wellkept's trash, with Undo.
+
+Commands that are built into Claude Code, such as `/clear`, aren't files, so they aren't listed. For what you type in the terminal to run wellkept itself, see [wellkept commands](/reference/commands).

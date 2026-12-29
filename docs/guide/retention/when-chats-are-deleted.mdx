@@ -1,0 +1,38 @@
+---
+title: "When chats are deleted"
+description: "Which chats Claude Code will delete next, and which setting decides it."
+dashboard: "/retention/"
+---
+
+<Note title="What is retention?">
+  The number of days Claude Code keeps a chat after you last used it, before it deletes the chat by itself.
+
+  **Example:** Hugo solves a hard problem with Claude in March and never opens that chat again. In May he wants to look it up. With the usual 30 days, it is gone.
+
+  **Good to know:** Claude Code doesn't ask before it deletes. Using a chat again starts its days from the beginning. Notes in memory aren't deleted.
+
+  **How to keep chats longer:** For a year, add this between the `{ }` in `~/.claude/settings.json`. On Windows it's `.claude\settings.json` in your user folder. Put a comma between two settings.
+
+  ```text
+  "cleanupPeriodDays": 365
+  ```
+</Note>
+
+Omar set Claude Code to keep his chats for a year. Then he cloned a small demo project and started Claude in it. That project's settings say one day. The number of the folder you start in counts for all your chats, so everything older was about to go.
+
+| Omar starts Claude in | Days set there | What Claude Code then deletes |
+|---|---|---|
+| One of his own projects | None, so his own 365 count | Chats he hasn't used for 365 days |
+| The demo project | 1 | Chats he hasn't used for 1 day, **in all his projects** |
+
+An administrator's number beats both. WSL and Windows each clean up only their own chats.
+
+## What it does
+
+- Shows for each side how many days chats are kept, and which file says so. Without a setting, it is 30 days after a chat was last used.
+- Lists your chats, soonest to leave first, or by size, date or name. `wellkept start` prints a short warning too.
+- Names a project whose settings shorten the time for all your chats, and one whose broken settings file pauses the cleanup.
+- Pins a chat, so that its warning stands out. A pin alone can't stop the deletion. [Keep forever](/retention/keep-forever) can bring the chat back.
+- **Stop any project from shortening this:** gives you a command for that. You run it yourself, as administrator.
+
+This page doesn't change the number for you: it says which line to add. WSL and Windows each have their own. [Sync](/sync/copy-one-item) can copy it from one side to the other. A project you clone today shows up only after your first chat in it.

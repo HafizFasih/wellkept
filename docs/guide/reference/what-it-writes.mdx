@@ -1,0 +1,55 @@
+---
+title: "What it writes"
+description: "Every file wellkept can change, what stays in its own folder, and what it never touches."
+---
+
+Each change to Claude Code's files comes after a preview and your confirm. A backup goes to wellkept's trash, and there is Undo.
+
+## In Claude Code's folders
+
+| Action | What changes |
+|---|---|
+| Edit an instruction file, note, skill, agent or command | That file. For a note, also its exact copies, if you tick them |
+| Delete a note, skill, agent or command | It moves to the trash. A note's line leaves `MEMORY.md` |
+| Save as note | One new note and its line in `MEMORY.md` |
+| Make, update or remove a guard | One script in `hooks/` and one settings entry |
+| Turn a guard off or on | One value (`matcher`) in its settings entry |
+| Remove a hook, fix a setting | That entry in its settings file |
+| Turn a plugin, a skill, an agent, an MCP server or a tool off or on | One entry in a settings file |
+| Remove a permission rule, turn one off or on | One rule in its settings file. Off: it moves to a `wellkept-off` list there |
+| Fork a chat | One new chat file |
+| Delete a chat | The chat, its helper chats and its tool results move to the trash |
+| Restore a kept chat | The chat Claude Code deleted, with its helpers and tool results |
+| Reconnect a moved project | Its chats and notes move to the new path's folder |
+| Copy one item to the other side | That item on the other side |
+| Copy the notes of a project that moved to the other side | New notes there, and their lines in `MEMORY.md` |
+
+## In your projects
+
+| Action | What changes |
+|---|---|
+| Edit an instruction file, a skill, an agent or a command; add `@AGENTS.md` | That file |
+| Delete a project's skill, agent or command | It moves to the trash |
+| Keep notes in the repo | `.claude/memory/` and one setting in `.claude/settings.local.json` |
+| Make a guard for one project | One entry in its `.claude/settings.local.json` |
+| Turn a project's skill, agent or MCP server off or on, for you | One entry in the same file |
+| Remove a hook or a permission rule, fix a setting | That entry in the settings file it is in. This can be the `settings.json` you share with your team |
+| Turn a permission rule off or on | It moves to a `wellkept-off` list in the same file, never in the shared one |
+| Reconnect a moved project | One setting in `.claude/settings.local.json`, if it still names the old folder |
+
+If git doesn't ignore `settings.local.json` yet, a guard, moved notes, or turning a project's skill, agent or MCP server off adds one line to `.git/info/exclude`. That file is never committed, and wellkept never commits anything.
+
+## In wellkept's own folder
+
+`~/.wellkept/` holds the search index, pins, kept chats, imported claude.ai chats, the trash, records of your forks and Sync copies, which popups you already got, your popup sound, its settings and a log. [Settings](/settings/wellkepts-own-settings) shows how big it is. On Windows there is also a small logo picture for popups. Pins and settings are saved without asking. Your choice of light or dark stays in the browser.
+
+## In the Windows registry
+
+One key in your own user's part, only if you choose "Show as wellkept" for popups.
+
+## Never written
+
+- `~/.claude.json` and `.credentials.json`
+- a project's shared `.mcp.json`
+- files from a plugin or synced from claude.ai
+- administrator settings: wellkept only shows you the command

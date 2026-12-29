@@ -1,0 +1,29 @@
+---
+title: "claude.ai import"
+description: "Search your claude.ai chats next to your Claude Code chats."
+dashboard: "/chats/"
+---
+
+<Note title="What is a claude.ai export?">
+  Your chats from the claude.ai website and app in one download, which you can bring into wellkept to search them together with your Claude Code chats.
+
+  **Example:** Nadia chose the name of her shop on claude.ai and built the shop with Claude Code. Months later she searches for the name once, and finds both.
+
+  **Good to know:** wellkept never logs in to claude.ai. It keeps its own copy on your computer, and you can remove it again. You can read and search these chats, but not continue them in Claude Code.
+
+  **How to import your chats:** On claude.ai, open Settings, then Privacy, and choose Export data. Then click "Import claude.ai export" on the Chats page and pick the zips whose names start with `conversations-`.
+</Note>
+
+Pavel planned his project on claude.ai and built it with Claude Code. Now he looks for the reason behind one decision, and it could be in either place. After the import, one search covers both.
+
+## What it does
+
+- Reads the official export of your claude.ai account. You ask for it on claude.ai under Settings, Privacy, Export data. wellkept never logs in there.
+- Opens only the zips named `conversations-….zip`. The other files hold things like logins and payments, and are never opened.
+- Keeps its own copy of the chats in `~/.wellkept/`, with known keys hidden. It doesn't need the export any more.
+- **All**, **Claude Code** and **claude.ai** above the list on the Chats page choose which chats you see and search.
+- Adds only what is new or changed when you import again.
+- Leaves out a chat you [deleted](/chats/delete) here, while it is in the trash.
+- Removes all imported chats again whenever you like. That has no Undo: to get them back you import the export again, so keep it or ask claude.ai for a new one. claude.ai isn't touched.
+
+You can read and search these chats, but not resume or fork them in Claude Code. Projects and files from claude.ai aren't imported. New chats come only with a new export.

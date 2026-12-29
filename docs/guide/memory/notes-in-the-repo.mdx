@@ -1,0 +1,17 @@
+---
+title: "Notes in the repo"
+description: "Keep Claude's notes about a project in the project itself, under git."
+dashboard: "/memory/"
+---
+
+Claude has learned a lot about Felix's project: why one test is skipped, which server is the old one. All of it sits in a hidden folder on one laptop. If the laptop goes, so does the knowledge.
+
+## What it does
+
+- **Keep in the repo:** on the Memory page, choose the project, and this button is above its notes. It moves them into `.claude/memory/` in the project's repo, and tells Claude Code on this computer to use them there.
+- Asks first when a note seems to hold a key or an email address, or is about you personally. Anyone who can open the repo can read the notes.
+- **Move them too:** appears when an open chat still saved notes in the old folder.
+- Never commits. You decide when the notes go into git.
+- Undo moves the notes back, including new ones.
+
+It works for projects that use git. The setting is for this computer only: on another computer, Claude Code finds the files but doesn't read them as its notes, and wellkept can't set that up for you yet. Windows and WSL can't share one notes folder either.

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "wellkept",
+  "colors": { "primary": "#a24e2c", "light": "#d17950", "dark": "#a24e2c" },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          { "group": "Get started", "pages": ["start", "install", "find-your-way-around", "privacy", "update-and-uninstall"] },
+          { "group": "Goals", "pages": ["goals/dont-lose-work", "goals/use-fewer-tokens", "goals/keep-claude-on-your-rules", "goals/windows-and-wsl"] }
+        ]
+      },
+      {
+        "tab": "Features",
+        "groups": [
+          { "group": "Overview", "pages": ["overview/what-needs-you"] },
+          {
+            "group": "Inventory",
+            "pages": [
+              "inventory/overview",
+              {
+                "group": "Sections",
+                "expanded": false,
+                "pages": [
+                  "inventory/mcp-servers",
+                  "inventory/skills",
+                  "inventory/plugins",
+                  "inventory/hooks",
+                  "inventory/guards",
+                  "inventory/permissions",
+                  "inventory/agents",
+                  "inventory/commands",
+                  "inventory/instruction-files",
+                  "inventory/what-loads",
+                  "inventory/memory",
+                  "inventory/settings-files"
+                ]
+              }
+            ]
+          },
+          { "group": "Memory", "pages": ["memory/notes", "memory/about-you", "memory/moved-projects", "memory/notes-in-the-repo"] },
+          { "group": "Chats", "pages": ["chats/search", "chats/fork", "chats/delete", "chats/compaction", "chats/claude-ai-import", "chats/desktop-chats"] },
+          { "group": "Usage", "pages": ["usage/where-your-usage-went"] },
+          { "group": "Retention", "pages": ["retention/when-chats-are-deleted", "retention/keep-forever"] },
+          { "group": "Versions", "pages": ["versions/what-changed"] },
+          { "group": "Sync", "pages": ["sync/compare-both-sides", "sync/copy-one-item"] },
+          { "group": "Trash", "pages": ["trash/trash-and-undo"] },
+          { "group": "Settings", "pages": ["settings/wellkepts-own-settings"] },
+          { "group": "Open chats", "pages": ["open-chats/the-bell", "open-chats/popups-and-sounds"] }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [{ "group": "Reference", "pages": ["reference/commands", "reference/what-it-reads", "reference/what-it-writes", "reference/limits"] }]
+      }
+    ]
+  }
+}

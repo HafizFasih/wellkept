@@ -1,0 +1,34 @@
+---
+title: "Skills"
+description: "Every skill Claude can use, where it comes from, and the ones it can't see properly."
+dashboard: "/inventory/?section=skill"
+---
+
+<Note title="What is a skill?">
+  A saved set of instructions that Claude opens when a task needs it.
+
+  **Example:** Priya's invoices always follow the same ten rules. She saves the rules as a skill. Now she says "write an invoice for Mr. Khan" and Claude follows them, without her repeating anything.
+
+  **Good to know:** Claude picks a skill by its short description. If the description is vague, Claude may not use the skill.
+
+  **How to make one:** Ask Claude, in your own words:
+
+  ```text
+  Create a personal skill for writing my invoices. Ask me for the rules first.
+  ```
+</Note>
+
+Tomas wrote a skill for his release notes. Claude never picks it. The file looks fine to him, but there is an empty line above the first `---`. So Claude Code can't read the description, and Claude can't know what the skill is for.
+
+## What it does
+
+- **Everywhere** or **Some projects:** a switch splits the skills Claude has in every project from those that belong to some, and names those projects. A skill from a plugin counts where the plugin is on.
+- Lists your own skills, a project's skills, and those from plugins or synced from claude.ai.
+- **Status:** says for each skill whether it is on, off, or only starts when you type it. "Claude sees only its name" means that its description is hidden from Claude. A skill from a plugin goes with its plugin.
+- **Tokens per chat:** about how much each skill adds to every new chat, the biggest first. Only its name and description count: Claude reads the rest when it uses the skill. The line above adds up the skills you have everywhere. With very many skills, Claude Code leaves out some descriptions, so the real number can be lower.
+- Marks a skill whose `---` header Claude Code can't read, says what is wrong with it, and names one that has no description.
+- Opens the whole text of a skill.
+- **Turn off** and **Turn on:** Claude no longer sees the skill and it leaves the `/` menu, but its files stay. Your own skills and those from claude.ai turn off in all your projects on that side, a project's skill only for you, in that project. Open chats follow too. A skill from a plugin turns off only with its plugin.
+- **Edit** and delete, for your own skills. Deleting moves the skill's whole folder to wellkept's trash, with Undo.
+
+The text of a skill from a plugin or from claude.ai is read-only here. An edit counts from the next chat.

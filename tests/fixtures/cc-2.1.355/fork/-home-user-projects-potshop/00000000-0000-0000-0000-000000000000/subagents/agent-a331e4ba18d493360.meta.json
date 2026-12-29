@@ -1,0 +1,13 @@
+{
+  "agentType": "web-fetch",
+  "isBuiltIn": true,
+  "description": "Look at the first page",
+  "toolUseId": "toolu_01146ff3339aa7ecc665682b",
+  "spawnDepth": 1,
+  "requestShape": "foreground",
+  "requestNonInteractive": false,
+  "model": "claude-haiku-5-5",
+  "modelNotNamed": true,
+  "pickedEffortModel": "claude-opus-5-5",
+  "finished": true
+}

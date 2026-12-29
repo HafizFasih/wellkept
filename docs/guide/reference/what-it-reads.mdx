@@ -1,0 +1,45 @@
+---
+title: "What it reads"
+description: "The places wellkept looks in, and the ones it leaves closed."
+---
+
+wellkept looks in the Claude Code folder of WSL (`~/.claude`) and in the one of Windows (`.claude` in your user folder). If `CLAUDE_CONFIG_DIR` is set, it uses that folder. It also looks into the projects you used Claude Code in.
+
+## In Claude Code's folders
+
+| What | For |
+|---|---|
+| Chats in `projects/`, with their dates and sizes | Chats, Usage, Versions, Retention, and when tools and hooks were used |
+| Notes in `projects/<project>/memory/` | Memory |
+| `CLAUDE.md`, the files in `rules/`, skills, agents, commands, output styles | Inventory, Sync |
+| Settings files, plugins and hooks | Inventory, Retention, Sync |
+| `.last-cleanup`: when Claude Code last deleted old chats | Retention |
+| Status files in `sessions/` | The bell and popups |
+| `~/.claude.json`: only MCP servers and their project paths | MCP servers |
+
+## In your projects
+
+| What | For |
+|---|---|
+| `CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md`, files they pull in, rules | What loads, Instruction files |
+| `.claude/` with its settings, skills, agents and commands | Inventory |
+| `.mcp.json` | MCP servers |
+| Names of `.env` files that git doesn't ignore, never their content | Guards |
+
+## On the computer
+
+- **Scripts that your hooks start,** wherever they are, to say what they do. wellkept never runs them.
+- **Files your `CLAUDE.md` pulls in with `@`,** also outside a project.
+- **One key in the Windows registry:** the name and logo for its own popups.
+- **Administrator settings** for Claude Code, if there are any.
+- **Running processes,** to know whether a chat is still open.
+- **Your claude.ai export,** only the zips you pick.
+- **ccusage's answer,** if you have that program.
+
+## Never opened
+
+- `.credentials.json`, where your login is kept
+- the Claude Desktop app's own folder
+- files in a claude.ai export that aren't conversations
+
+[Privacy](/privacy) says what happens with what it reads.

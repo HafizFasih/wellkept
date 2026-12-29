@@ -1,0 +1,32 @@
+---
+title: "Plugins"
+description: "What each plugin added to Claude Code, and a switch to turn it off."
+dashboard: "/inventory/?section=plugin"
+---
+
+<Note title="What is a plugin?">
+  A package that adds several things to Claude Code in one step.
+
+  **Example:** Lea's team checks every change in the same way. Instead of setting up each part by hand, she installs one plugin. It brings the instructions, a helper and a connection to the team's task list.
+
+  **Good to know:** A plugin can run programs on your computer. Before you install one, look at who made it and what it adds.
+
+  **How to add one:** Type this in Claude Code and look under "Discover".
+
+  ```text
+  /plugin
+  ```
+</Note>
+
+Ravi installed a plugin for one command he had seen in a video. It also brought four skills, an agent and a hook that runs with every command. He sees that list for the first time in wellkept.
+
+## What it does
+
+- Shows what each plugin adds: skills, agents, hooks and MCP servers.
+- **Everywhere** or **Some projects:** a switch splits the plugins for every project from those you installed only for some, and names those projects.
+- **Status:** On, Off, or "In some projects" for one you installed only there. "Not set" means that your settings don't say.
+- Marks a plugin whose folder is missing or whose own file is broken.
+- **Network check:** a simple text search for things like `curl` or `http` in its files. It can miss hidden calls, and finding nothing doesn't prove that a plugin is harmless.
+- **Turn off** and **Turn on**, with Undo. A plugin that is off stays installed, but new chats don't load what it brings.
+
+wellkept doesn't install, update or remove plugins. Use `/plugin` in Claude Code for that.

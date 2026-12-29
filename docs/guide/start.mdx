@@ -1,0 +1,91 @@
+---
+title: "See what Claude Code keeps on your computer, and fix it with Undo"
+sidebarTitle: "Start here"
+description: "What it loads into every chat, what it keeps, and what it is about to delete. It's free, and it runs on your own computer."
+---
+
+On a subscription, wellkept won't lower your bill. It can make your limits last longer.
+
+<Columns cols={3}>
+  <Card title="Keep your chats" href="/goals/dont-lose-work">
+    Claude Code deletes a chat 30 days after you last used it, unless you change that. See which ones go next.
+  </Card>
+  <Card title="Start chats lighter" href="/goals/use-fewer-tokens">
+    Two connected services that were never used added ≈18,000 tokens to every new chat, on the author's setup. Find yours.
+  </Card>
+  <Card title="Catch slips" href="/inventory/guards">
+    A guard stops a command before it runs. Tried on 6,253 old commands on the author's setup, one would have stopped 17 that print secret values.
+  </Card>
+</Columns>
+
+<Note title="Two words you'll meet">
+  A **token** is a small piece of text that Claude reads or writes. Tokens use up your plan's limits.
+
+  **WSL** is Linux inside Windows. If you never installed it, you don't have it, and you can skip everything about it.
+</Note>
+
+## Take a look around
+
+About 5 minutes, once wellkept is installed. This tour only looks. It changes nothing in Claude Code's folders.
+
+<Tip title="Did you open this from the dashboard?">
+  Then wellkept is already running. Start at step 3.
+</Tip>
+
+<Steps>
+  <Step title="Install wellkept">
+    [Install](/install) has the commands for Windows and for WSL.
+  </Step>
+  <Step title="Start it">
+    ```sh
+    wellkept start
+    ```
+
+    *You should see:* "wellkept started at" with an address on your own computer, and the dashboard in your browser.
+  </Step>
+  <Step title="See what needs fixing">
+    Look at **Needs you** on the first page, the Overview.
+
+    *You should see:* "Nothing needs you.", or one line for each thing to look at. Click a line to see what's wrong.
+  </Step>
+  <Step title="See what your tools cost">
+    MCP servers are outside tools that Claude can use, such as your calendar. Open **Inventory**, the three lines on the left. In the row of icons at the bottom, pick **MCP servers**, the plug. Point at an icon to see its name.
+
+    *You should see:* a line that ends with "tokens to every chat.", and the names of any you never used. No such line? Then there is nothing to do here.
+
+    You don't have to turn anything off now. [MCP servers](/inventory/mcp-servers) shows how, with Undo.
+  </Step>
+  <Step title="Find an old chat">
+    Open **Chats**, the speech bubble on the left. Press `/` and type a word you remember.
+
+    *You should see:* the messages that hold it. Click one, and the chat opens at that message.
+  </Step>
+  <Step title="See where your usage went">
+    Open **Usage**, the three bars on the left, and pick **7 days**.
+
+    *You should see:* which projects used the most. The big sentence on top names the main reason, or says "Nothing unusual".
+  </Step>
+</Steps>
+
+## Where next
+
+<Columns cols={2}>
+  <Card title="Make your first guard" href="/inventory/guards">
+    Stop a command before Claude runs it. Two minutes, with Undo.
+  </Card>
+  <Card title="Find your way around" href="/find-your-way-around">
+    The menu, the search and the way back.
+  </Card>
+</Columns>
+
+## What it costs
+
+- **Money:** nothing. No account, and no AI inside wellkept.
+- **What it writes:** its own data, in `~/.wellkept/`, a folder in your user folder. It changes Claude Code's files only when you confirm a change you've seen first, and every such change has Undo.
+- **Leaving:** `wellkept uninstall` asks before it removes anything.
+
+## What it can't do
+
+- It can't show how much of your plan is left. Claude Code doesn't save that.
+- It hasn't been tested on macOS.
+- Claude Code can change how it saves things in any update. wellkept may then need an update too.

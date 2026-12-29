@@ -1,0 +1,27 @@
+---
+title: "wellkept's own settings"
+sidebarTitle: "Settings"
+description: "Which popups come, their sound, the colours, and what wellkept keeps on your disk."
+dashboard: "/settings/"
+---
+
+Zara wants to know at once when Claude waits for her answer. The popup about a chat that is nearly full only disturbs her, because she sees that in the bell. She opens Settings and turns that one off. Then she turns on the one for a finished job and gives it a chime, so she can hear which of the two it is.
+
+## What it does
+
+- **Needs your approval**, **Asks you a question** and **Will be compacted soon:** three popups that are on at first.
+- **Still waiting:** one reminder when you haven't answered after 5, 10, 15 or 30 minutes. Off at first.
+- **Finished:** a turn is over, and Claude worked on it for at least the time you choose. The time counts from your last message or answer, so short turns while you sit there stay quiet. With 0 minutes it comes after every turn. Off at first.
+- **Stopped by an error:** an error or a usage limit ended Claude's work. The popup shows Claude Code's own words, such as when your limit resets. If this one is off and **Finished** is on, that one tells you after a long turn. Off at first.
+- **A pinned chat will be deleted soon:** Claude Code will delete it within 7 days, and wellkept has no full copy. It also warns you about a project whose own settings would delete a pinned chat as soon as you start Claude Code there. Off at first.
+- **A guard stopped working:** wellkept tries your guards every 15 minutes. You hear it once, and again only if it worked in between. Off at first.
+- **A sound for each popup:** click its name to choose another one, your own `.wav` file, or none. You can play each first, and **Show an example** shows the whole popup.
+- A popup you missed while its switch was off doesn't come later. The bell still shows the chat.
+- **Show as wellkept:** puts wellkept's name on the popups. It adds one key to the Windows registry, so it asks first, and there is Undo.
+- **Theme:** **Light**, **Dark** or **Same as computer**, which follows when your computer changes. It is saved in this browser.
+- **Your data:** how much `~/.wellkept` holds and what takes the space. **Show in folder** opens the place. Nothing can be deleted here.
+- Shows wellkept's version, the side it runs on, and the commands to stop or remove it.
+
+These settings are saved at once, without a question, because switching back undoes them. If wellkept runs on Windows and in WSL at the same time, only the one on Windows shows popups, so you choose them there. The one about pinned chats is the exception: each side tells you about the chats you pinned in it.
+
+Claude Code's own settings are somewhere else: in the Inventory, under [Settings files](/inventory/settings-files).

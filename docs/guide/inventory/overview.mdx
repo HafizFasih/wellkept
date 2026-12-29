@@ -1,0 +1,19 @@
+---
+title: "Overview and health badges"
+description: "Everything Claude Code keeps on this computer, with a mark on what doesn't work."
+dashboard: "/inventory/"
+---
+
+Nadia changed one line in her settings in March. She typed `"true"` where `true` belongs. Claude Code didn't complain. It left out the whole file, with her hooks and her permission rules. She finds out in May, from a red line on the first page.
+
+## What it does
+
+- Shows the tools, rules and settings Claude Code uses, from WSL and Windows, in twelve sections. The row of icons at the bottom switches between them.
+- Explains each section in half a minute, for anyone who doesn't know the word: click the question beside its name.
+- Says where each item lives, which project it belongs to and where it came from.
+- Sorts each table your way, with the switch above it: "Most tokens" or "By place", "Latest" and "A–Z". Latest means when the file last changed; for an MCP server, when you last used it. Hooks and permission rules have no "Latest", because many share one file.
+- Marks problems. Red: it surely doesn't work, such as a missing file or a settings file that is turned off by an error. Amber: worth a look, such as a slow hook.
+- Gathers them under "Needs attention", the first icon at the bottom when there are any, and on the [Overview](/overview/what-needs-you).
+- Opens any item: read the whole file, and edit or delete what is your own. Files from a plugin or synced from claude.ai are read-only, because their source would overwrite your change.
+
+The marks come from fixed rules, tested against what Claude Code really does. When a rule isn't sure, it says nothing. So no mark doesn't prove that everything works.

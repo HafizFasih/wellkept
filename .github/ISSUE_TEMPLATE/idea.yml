@@ -1,0 +1,15 @@
+name: An idea
+description: Something wellkept should do, or do differently
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to get done?
+      description: Tell it as it happened to you. That helps more than a finished solution.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?

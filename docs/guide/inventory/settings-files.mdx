@@ -1,0 +1,34 @@
+---
+title: "Settings files"
+description: "Every settings file Claude Code reads, and the mistakes it keeps quiet about."
+dashboard: "/inventory/?section=settings"
+---
+
+<Note title="What is a settings file?">
+  A file where Claude Code keeps your choices, such as its colours or which model it uses.
+
+  **Example:** Paul wants dark colours. He picks them once in Claude Code's menu. The choice is saved in his settings file, so it's still there tomorrow.
+
+  **Good to know:** One wrong value can make Claude Code ignore the whole file. wellkept marks such a file in red.
+
+  **How to change a setting:** Type this in Claude Code. It opens a menu with the most common ones.
+
+  ```text
+  /config
+  ```
+</Note>
+
+Ines wants to keep her chats for a year. She adds the setting, spells it slightly wrong, and saves. Claude Code ignores a name it doesn't know, without a message. Her chats would still go after 30 days.
+
+## What it does
+
+- Lists the settings files of both sides: yours, each project's, and your organisation's if there are any.
+- **Everywhere** or **Some projects:** a switch splits the files that count in every project from those of one project.
+- Marks a file that Claude Code leaves out because one value is wrong. Then nothing in it counts: no hooks, no guards, no permission rules.
+- Marks a misspelled setting. A name it doesn't know at all gets a quiet note on the file's page.
+- Offers a fix for a single setting where the answer is clear: take the quotes off, put the name right, or remove a value Claude Code refuses. There is Undo. Hooks, permission rules and sandbox settings are never removed this way.
+- Hides values that can be keys.
+
+These are Claude Code's settings. wellkept's own are on its [Settings page](/settings/wellkepts-own-settings).
+
+The list of settings comes with wellkept. A setting that is newer than this list can look unknown.

@@ -1,0 +1,13 @@
+{
+  "agentType": "web-fetch",
+  "isBuiltIn": true,
+  "description": "Look at the second page",
+  "toolUseId": "toolu_011abe083e4c0ad5de4a9823",
+  "spawnDepth": 1,
+  "requestShape": "foreground",
+  "requestNonInteractive": false,
+  "model": "claude-haiku-5-5",
+  "modelNotNamed": true,
+  "pickedEffortModel": "claude-opus-5-5",
+  "finished": true
+}

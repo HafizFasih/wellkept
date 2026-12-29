@@ -1,0 +1,68 @@
+---
+title: "Install wellkept"
+sidebarTitle: "Install"
+description: "On Windows or in WSL. Once is enough: from either side, wellkept shows both."
+---
+
+## Which side to pick
+
+Not sure? Pick Windows. WSL is Linux inside Windows; if you never installed it, you don't have it.
+
+If you use both, pick the side where you use Claude Code most. The dashboard shows both, each thing marked with where it lives. From Windows, WSL's things show only while WSL is running: wellkept doesn't start it.
+
+## What you need
+
+One free program, uv. It installs wellkept and brings the right Python.
+
+<Tabs>
+  <Tab title="Windows">
+    Open the Start menu, type **PowerShell** and press Enter. Paste this:
+
+    ```powershell
+    uv --version
+    ```
+
+    *You should see:* a version number.
+
+    A red error means uv is missing. Run this line, then close PowerShell and open it again:
+
+    ```powershell
+    winget install astral-sh.uv
+    ```
+  </Tab>
+  <Tab title="WSL">
+    In your WSL terminal:
+
+    ```sh
+    uv --version
+    ```
+
+    *You should see:* a version number.
+
+    "command not found" means uv is missing. [Get uv](https://docs.astral.sh/uv/getting-started/installation/), then open a new terminal.
+  </Tab>
+</Tabs>
+
+## Install
+
+```sh
+uv tool install wellkept
+```
+
+*You should see:* "Installed 1 executable: wellkept" at the end.
+
+## Start it
+
+```sh
+wellkept start
+```
+
+*You should see:* "wellkept started at" with an address on your own computer. The dashboard opens in your browser.
+
+<Tip title="wellkept isn't recognized, or command not found?">
+  Run `uv tool update-shell` once, then open a new terminal.
+</Tip>
+
+## Next
+
+[Take a look around](/start#take-a-look-around) in 5 minutes. [Privacy](/privacy) says what wellkept opens and what it never does. [Update and uninstall](/update-and-uninstall) is for later.

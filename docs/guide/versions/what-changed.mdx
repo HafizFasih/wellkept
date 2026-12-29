@@ -1,0 +1,31 @@
+---
+title: "What changed"
+description: "What new chats start with, and when that changed."
+dashboard: "/versions/"
+---
+
+<Note title="What is effort?">
+  How much Claude thinks before it answers.
+
+  **Example:** Lena wants a button renamed: low effort is enough, and it is quick. Then she looks for a bug that nobody could find. For that she picks high.
+
+  **Good to know:** More effort takes longer and uses more of your limit. The levels are low, medium, high, xhigh and max, but not every model has all of them.
+
+  **How to change the effort:** In a chat, type:
+
+  ```text
+  /effort high
+  ```
+</Note>
+
+Since Tuesday, Claude feels different to Viktor. Is it him, or did something change? The page says that the effort of new chats went from high to medium on Tuesday, right after an update. He clicks the line, reads how to set it, and puts it back to high.
+
+## What it does
+
+- Says at the top whether a setting changed in the last days.
+- Shows what new chats start with on each side: the model, the effort, the advisor, how long the prompt cache lasts and Claude Code's version. Click a row to read what it is, what it was before and how to change it.
+- Lists **"What changed"**, one line per change, with WSL and Windows together. It says so when a change was first seen right after an update.
+- Shows a box in orange when another model answered than the one you asked for.
+- Shows, under **"Day by day"**, what the replies of each day ran on, one week at a time. Pick the week in the calendar: a dot is a day you used Claude.
+
+A choice you make inside one chat doesn't count as a change, and neither does a chat that a script started, such as `claude -p`. A new version is history, not a warning. The page only reads. It knows when a change was first seen, not who made it. It can't see a change inside the model itself, and it can't say whether the answers got better or worse.

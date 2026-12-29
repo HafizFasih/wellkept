@@ -1,0 +1,59 @@
+---
+title: "Fork"
+description: "Continue a chat from an earlier turn, in a new chat. The old one stays as it is."
+dashboard: "/chats/"
+---
+
+For thirteen turns the plan was good. In turn 14 Ben let Claude rewrite everything, and since then the chat goes in circles. He'd like to go back to turn 13 without losing what came after. A turn is one message of his and all of Claude's work on it.
+
+<Warning title="Your files don't go back">
+  A fork brings back the conversation. Code that Claude changed after that turn stays changed. To go back in your files too, use git.
+</Warning>
+
+![The old chat has turns 1 to 16 and stays as it is. The fork is a new chat with a copy of turns 1 to 13, and you go on from there. Your files stay as they are after turn 16.](/images/fork.svg)
+
+## What it does
+
+- **Fork from a turn:** lists the turns of a chat, and you pick where the new chat should end.
+- Writes a new chat with everything up to there, the way Claude Code's own `/branch` does. It is in the `/resume` list.
+- Only reads the original.
+- Undo moves the new chat to wellkept's trash.
+
+## Try it
+
+<Steps>
+  <Step title="Open the chat">
+    Open **Chats**, the speech bubble on the left, and click the chat. Then click **Fork from a turn**.
+
+    *You should see:* its turns, with their numbers.
+  </Step>
+  <Step title="Pick the last good turn">
+    **View in chat** shows you a turn in full. When you've found the right one, click **Fork here** beside it.
+
+    *You should see:* the last words the new chat will hold. Nothing is written yet.
+  </Step>
+  <Step title="Make the new chat">
+    Click **Create fork**.
+
+    *You should see:* the new chat, named like the old one with "Fork" at the end, and a command.
+  </Step>
+  <Step title="Go on in the new chat">
+    Click **Copy resume command** and paste it into the terminal that the page names.
+
+    *You should see:* Claude Code, with the chat up to that turn. It's in the `/resume` list too.
+  </Step>
+</Steps>
+
+Only trying it out? Click **Undo** beside the command, then **Move fork to trash**.
+
+## What it costs
+
+- **Tokens:** none for making it. When you go on, Claude reads the chat up to there again, as with any chat you resume.
+- **What it writes:** one new chat file. The old chat isn't changed.
+- **Undo:** yes.
+
+## What it can't do
+
+- It can't bring files back.
+- After a [compaction](/chats/compaction), earlier turns aren't offered, because Claude no longer has them.
+- A turn that stopped in the middle of a tool call says "Can't fork here".

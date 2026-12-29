@@ -1,0 +1,46 @@
+name: Something went wrong
+description: An error, a wrong number, or a place where you got stuck
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Please leave out chats, keys, names and your `~/.claude.json`, in pictures too.
+        A security problem? Please use the **Security** tab instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I see it too?
+      placeholder: |
+        1. Open the page …
+        2. Click …
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does wellkept run?
+      options:
+        - Windows
+        - WSL
+        - Linux
+        - macOS
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: What `wellkept --version` and `claude --version` say
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: The last lines of the log, if there was an error
+      description: It is in `~/.wellkept/log.txt`. Look through it first, because it can hold names of your folders.
+      render: text

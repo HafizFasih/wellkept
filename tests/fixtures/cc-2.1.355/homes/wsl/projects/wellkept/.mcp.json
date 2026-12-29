@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "local-tool": {"command": "/home/user/projects/wellkept/bin/missing-tool", "args": []}
+  }
+}

@@ -1,0 +1,49 @@
+---
+title: "Keep forever"
+description: "wellkept holds its own copy of a chat, and puts it back if Claude Code deletes it."
+dashboard: "/retention/"
+---
+
+Hana has one chat that explains her whole payment system. She doesn't open it for months, and that is exactly when Claude Code deletes it. She pins it and clicks Keep forever. Now wellkept has a copy of its own.
+
+## What it does
+
+- **Keep forever:** click **Pin** beside the chat first, and this button appears. It copies the chat to `~/.wellkept/`, with its helpers' chats and tool results.
+- Updates the copy when the chat has gone on, but only while wellkept runs.
+- **Restore:** if Claude Code deleted the chat, puts it back where it was, so you can resume it. It never overwrites a chat that is there. Its days start again.
+- To stop, click **Kept**. If Claude Code has already deleted the chat, the button is **Stop keeping**. The copy moves to wellkept's trash.
+
+## Try it
+
+<Steps>
+  <Step title="Pin the chat">
+    Open **Retention**, the hourglass on the left. Find the chat in the list and click **Pin** beside it.
+
+    *You should see:* **Pinned**, and **Keep forever** under it. A pin alone doesn't save the chat.
+  </Step>
+  <Step title="Keep it">
+    Click **Keep forever**, read how big the copy will be, and click **Keep forever** again.
+
+    *You should see:* "wellkept now keeps its own copy." The button beside the chat says **Kept**.
+  </Step>
+  <Step title="If Claude Code deletes it one day">
+    Open Retention again. The chat is under **Kept by wellkept**. Click **Restore**, then **Restore chat**. It may ask for a tick first, if it was not tested with your version of Claude Code.
+
+    *You should see:* the chat back in the list, and a command that opens it.
+  </Step>
+</Steps>
+
+Only trying it out? Click **Kept**, then **Unpin and move copy**.
+
+## What it costs
+
+- **Tokens:** none.
+- **What it writes:** a copy in `~/.wellkept/`, as big as the chat. Only Restore writes into Claude Code's folder.
+- **Undo:** yes, for stopping and for Restore.
+
+## What it can't do
+
+- It can't bring back a chat that was deleted before you kept it.
+- The copy is on the same disk. If the disk fails, both are gone.
+- The copy grows with the chat only while wellkept runs.
+- It is the full text of the chat, readable only by you. If you uninstall and delete wellkept's folder, look for [THE ONLY COPY](/update-and-uninstall#before-you-delete-the-folder) first.

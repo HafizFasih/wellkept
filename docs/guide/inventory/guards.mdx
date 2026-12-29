@@ -1,0 +1,104 @@
+---
+title: "Guards"
+description: "Stop a command before it runs, and tell Claude what to do instead."
+dashboard: "/inventory/?section=guard"
+---
+
+<Note title="What is a guard?">
+  A rule from wellkept that stops a command before Claude can run it.
+
+  **Example:** Leo wants to check his work before it goes online. He makes a guard for `git push`, the command that sends it. When Claude tries it, the command doesn't start, and Claude reads Leo's note: "Ask me first."
+
+  **Good to know:** A guard catches Claude's slips, but it isn't a wall. A program that Claude starts can still do the same thing.
+
+  **How to make one:** Click "Make a guard" in the Guards section. You see every change before it is saved.
+</Note>
+
+Sara asks Claude why her shop app can't reach its database. Claude wants to check the settings, so it runs `cat .env`. Now her database password is in the chat, and in the chat file on her disk. Her CLAUDE.md does say "never print .env". Claude read that rule 200 messages ago and forgot it.
+
+A guard doesn't forget. Sara makes one in wellkept. The next time Claude tries `cat .env`, the command never starts. Claude is told: "Don't print or commit .env files. Use .env.example for the names." It opens `.env.example` and carries on.
+
+## What it does
+
+- Makes two kinds of guard: one for `.env` files, and one for any command you name, such as npm where you want pnpm.
+- Finds rules you already wrote that could be guards.
+- Lists your guards in a table: whether each is on, how many commands it stopped and where it works.
+- **Everywhere** or **Some projects:** a switch splits the guards for every project from those for one project.
+- A guard's page shows what Claude is told, how long the guard takes, and every command it stopped with a link to the chat. You remove it there too.
+- **Turn off** and **Turn on** are on that page as well. An off guard keeps its words and its place, and takes no time. Open chats follow within a few seconds.
+- Tests each guard and shows a broken one in red.
+- Names `.env` files that git doesn't ignore.
+
+<Note title="On the author's setup">
+  Replayed over 6,253 commands Claude had run before, the `.env` guard would have stopped 20. 17 of them print secret values.
+</Note>
+
+## Try it
+
+This uses `whoami`, a harmless command that only prints your user name.
+
+<Steps>
+  <Step title="Open the Guards section">
+    Open **Inventory** and pick **Guards**, the crossed-out circle in the row of icons at the bottom. Click **Make a guard**.
+
+    *You should see:* a window that asks what to stop.
+  </Step>
+  <Step title="Say what to stop">
+    Pick **A command, and say what to do instead**. As the command, type:
+
+    ```text
+    whoami
+    ```
+
+    Under **What Claude is told**, type:
+
+    ```text
+    whoami is off here. Don't try another way. Just say the guard stopped you.
+    ```
+  </Step>
+  <Step title="Look before you save">
+    If you're asked **On**, pick the side where you'll start Claude. Click **Preview**.
+
+    *You should see:* "Turn on this guard?", the exact lines added to your settings, the cost, and what it can't stop. Nothing is written yet.
+  </Step>
+  <Step title="Turn it on">
+    Click **Turn on**.
+
+    *You should see:* "The guard is on." with Undo, and a `whoami` row that is "On" and stopped "Nothing yet".
+  </Step>
+  <Step title="Let Claude run into it">
+    In Claude Code, on that same side, ask:
+
+    ```text
+    Run whoami
+    ```
+
+    *You should see:* Claude says the guard stopped it. Your user name doesn't appear.
+  </Step>
+  <Step title="See that it counted">
+    Back in wellkept, click **Read again**.
+
+    *You should see:* a 1 under "Stopped". Click the `whoami` row: its page lists the stop with its time and chat. Click that line to open the chat.
+  </Step>
+  <Step title="Clean up">
+    Go back to the guard's page. Click **Remove**, then **Remove** again.
+
+    *You should see:* "The guard is removed." Claude can run `whoami` again.
+  </Step>
+</Steps>
+
+## What it costs
+
+- **Speed:** about 10 ms per command on WSL and 100 ms on Windows, on the author's setup. The preview shows the figure for your side.
+- **Tokens:** none until it stops something. Then Claude reads your one line.
+- **What it writes:** one small script in `~/.claude/hooks/` and one entry in your settings. For a single project, that's its own `settings.local.json`, plus one line in the repo's private ignore list if git needs it.
+- **Undo:** yes, for making, updating, removing and turning a guard off or on.
+
+## What it can't do
+
+<Warning title="A guard catches Claude's slips. It isn't a wall.">
+  It reads the command, not what a program does. `python app.py` can still open `.env`.
+</Warning>
+
+- Loading `.env` stays allowed, so `source .env; env` still shows the values.
+- If a guard breaks, it lets every command through. Look for red in Guards.

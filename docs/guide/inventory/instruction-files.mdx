@@ -1,0 +1,32 @@
+---
+title: "Instruction files"
+description: "Your CLAUDE.md and AGENTS.md files, all in one list."
+dashboard: "/inventory/?section=instructions"
+---
+
+<Note title="What is an instruction file?">
+  A text file with your rules, which Claude reads when a chat starts.
+
+  **Example:** Ada is tired of writing "use simple English" in every chat. She writes it once in a file called `CLAUDE.md`. From then on, every new chat in that project starts with her rule.
+
+  **Good to know:** Claude tries to follow these rules, but it can miss one. Short, clear files work better than long ones.
+
+  **How to make one:** Type this in Claude Code, inside your project. Claude looks at the project and writes a first version.
+
+  ```text
+  /init
+  ```
+</Note>
+
+Amara has worked on eleven projects this year. Somewhere she wrote a good paragraph on how to name database columns, and she wants it in her new project. She doesn't remember which file it was in.
+
+## What it does
+
+- Lists the `CLAUDE.md`, `CLAUDE.local.md` and `AGENTS.md` files of each project Claude Code knows, and your global one for every project. The files in a `rules/` folder are here too: rules that Claude Code reads beside `CLAUDE.md`, some only for matching files.
+- **Everywhere** or **Some projects:** a switch splits your global file from those of one project.
+- Shows how long each file is and how many files it pulls in with `@`.
+- **Tokens per chat:** what each file adds to every new chat, without the files it pulls in. "Not loaded" means that Claude Code doesn't read the file there, and "Only for some files" is a rule that waits until Claude works on a matching file.
+- Marks a file that names an import which isn't there.
+- **Edit** the file in the browser. You see the exact change before it is saved, and there is Undo.
+
+A file in this list isn't always one that Claude reads. [What loads](/inventory/what-loads) shows that, project by project.

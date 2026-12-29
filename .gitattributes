@@ -1,0 +1,2 @@
+# The same bytes everywhere: tests compare them, and sh scripts break with Windows line ends.
+* text=auto eol=lf

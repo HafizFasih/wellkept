@@ -1,0 +1,52 @@
+---
+title: "Privacy: what never leaves your computer"
+sidebarTitle: "Privacy"
+description: "What wellkept opens, what it never opens, and where its protection ends."
+---
+
+wellkept has nowhere to send your data. There is no wellkept account and no wellkept server on the internet. The program you start is the whole thing.
+
+## What stays here
+
+- **No network:** wellkept makes no requests to the internet. The dashboard's fonts and code come with it.
+- **No AI:** what it tells you comes from rules and counts, not from a model.
+- **No account, no telemetry:** nobody is told that you use it, or how.
+
+## Who can open the dashboard
+
+- **Only this computer:** it listens on `127.0.0.1`, so other computers on your network can't connect.
+- **Only with a key:** each start makes a new one, and every request for your data must carry it. A bookmark or a typed address doesn't.
+- **Changes only from its own page:** a request that changes something must also come from the dashboard's own address, so another website open in your browser can't send one.
+- **Chat text can't run:** it is shown as text. Your browser is also told to run only the dashboard's own scripts, and to let them talk only to wellkept.
+- **No free choice of files:** the dashboard asks for things from wellkept's own lists, never for a path.
+
+This Guide needs no key. It is the same text for everybody and shows nothing of yours.
+
+## Your login
+
+- **`.credentials.json` is never opened,** also not through a link with another name.
+- **`~/.claude.json` holds your account next to your MCP servers.** wellkept has to load the file to find the servers. It keeps the servers and the project paths they sit under, and drops the rest at once: not stored, not logged, not shown.
+- **Neither file is ever written.**
+
+## Before anything changes
+
+Every change to Claude Code's files works the same way: you see exactly what will change, you confirm, a backup is kept, and there is Undo. If the file changed in the meantime, wellkept refuses.
+
+wellkept's own settings, such as pins, popups and their sound, are saved without asking. They live in `~/.wellkept/`.
+
+## Personal data in the project itself
+
+A leak check looks for names, email addresses, home folders and keys in wellkept's test files, in this Guide and in every commit. It protects the people who work on wellkept. It doesn't look at your files.
+
+## Where this ends
+
+<Warning title="Claude Code still sends your chats to Anthropic">
+  That is how it works, and wellkept changes nothing about it. A note or an instruction file you save with wellkept is sent too, when Claude Code loads it.
+</Warning>
+
+- **Other programs you run can read the same files.** wellkept can't stop a program that runs as you from opening `~/.claude` or `~/.wellkept`. A browser extension that may read every page can read the dashboard too.
+- **wellkept makes copies.** The search index holds the text of your chats, with known keys hidden. A chat you keep forever and the backups in the trash are full copies, with nothing hidden. The files are readable only by you, but they are not encrypted.
+- **Hiding keys has gaps.** wellkept knows the common kinds of keys. A password without a digit in ordinary text isn't recognised, and the box where you edit a file shows the real text.
+- **Popups show the chat's title.** Windows may keep them in its notification list.
+- **ccusage, if you have it:** wellkept runs it to show dollar amounts, with its offline and do-not-track options on. It is somebody else's program.
+- **Installing uses the internet:** uv and npm download what wellkept is built from. Links to other sites open in your browser.

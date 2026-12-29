@@ -1,0 +1,82 @@
+---
+title: "Update and uninstall"
+description: "Both take a few commands. Uninstalling asks before it changes anything."
+---
+
+## Update
+
+```sh
+wellkept stop
+uv tool upgrade wellkept
+wellkept start
+```
+
+<Warning title="On Windows, stop wellkept first">
+  Windows can't replace a program that is running, and a half-done update leaves `wellkept` broken. If that happens, run `uv tool install --reinstall wellkept`.
+</Warning>
+
+## Uninstall
+
+```sh
+wellkept uninstall
+```
+
+It first goes through what there is, one by one. Nothing changes before your last "yes": Ctrl+C, or Enter at "Go ahead?", ends it with "Nothing was changed."
+
+wellkept in WSL and wellkept on Windows are two installs. Each one takes out what you did with it, so run it on both sides if you installed both. Guards can be taken out from either side.
+
+## To remove everything
+
+1. Restore the kept chats that Claude Code has already deleted: see [Before you delete the folder](/update-and-uninstall#before-you-delete-the-folder).
+2. Turn on the skills, agents and permission rules you turned off with wellkept.
+3. Run `wellkept uninstall`. Say yes to each thing, and type `delete` when it asks about its folder.
+4. Do the same on the other side, if you installed wellkept there too.
+
+## What it lists
+
+**What wellkept put outside its own folder:** for each you see where it is and what happens without it, and you can look at the exact change first:
+
+- guards
+- MCP servers, single MCP tools and plugins you turned off with wellkept
+- notes you moved into a repo: they can come back to Claude's own folder
+- the line in a repo's private ignore list
+- the name and logo on Windows popups
+
+**wellkept's own folder:** `~/.wellkept`, with what is in it: kept chats, the trash with your backups, imported claude.ai chats, pins, your popup sound and the search index.
+
+**What it leaves alone, and why:** for example a guard whose script you changed by hand. It offers only what it can prove is its own.
+
+<Warning title="Turn your skills and agents on first">
+  Skills and agents you turned off with wellkept stay off, and the list doesn't name them. If you want them back, turn them on in the Inventory before you uninstall. Permission rules you turned off are named, but stay off too.
+</Warning>
+
+## What it keeps
+
+Enter always keeps.
+
+- **Guards and switches:** they keep working without wellkept.
+- **The folder:** it stays, so Undo works again after you reinstall.
+- **Your own work:** it is never offered. That means edits, notes, forks, restored chats and what you copied with Sync.
+
+## Before you delete the folder
+
+To delete `~/.wellkept` you type `delete`. Every backup and every Undo goes with it, and that can't be undone.
+
+<Warning title="Look for THE ONLY COPY">
+  If Claude Code has already deleted a chat that you kept forever, wellkept's copy is the last one. The list then says "gone from Claude Code: THE ONLY COPY". Restore those chats first, on the Retention page. [Keep forever](/retention/keep-forever) says what Restore does.
+</Warning>
+
+A chat you deleted or stopped keeping can still be in the trash. It is counted there in the same way.
+
+## On Windows
+
+The prompt comes back first, and the result follows a few seconds later, because Windows can't delete a program that is running. The result is also in `%TEMP%\wellkept-uninstall.txt`.
+
+## By hand
+
+```sh
+wellkept stop
+uv tool uninstall wellkept
+```
+
+This leaves everything from the lists above in place. On Windows, `wellkept stop` must come first. Without it, the uninstall fails and `wellkept` no longer starts. Then install it again and run both lines.

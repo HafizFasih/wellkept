@@ -1,0 +1,21 @@
+---
+title: "Popups and sounds"
+description: "A Windows notification when a chat needs you, with the sound you like."
+dashboard: "/"
+---
+
+Zara starts a long job and switches to her email. Ten seconds later Claude asks for permission. Without a popup, she'd find out after lunch, and the job would have waited all that time.
+
+## What it does
+
+- Shows a Windows notification when a chat needs your approval, asks you a question, or will be compacted soon.
+- Shows five more if you turn them on in [Settings](/settings/wellkepts-own-settings): a chat still waits, a long turn is finished, an error or a usage limit stopped a chat, a pinned chat will be deleted soon, or a guard stopped working.
+- Plays a sound with it. Each popup has its own: one of six from wellkept, the Windows sound, your own `.wav` file or none. Of your own file, up to 5 MB, the first 5 seconds play. A popup that comes while a sound still plays is silent.
+- Lets you turn each kind off there. The bell's list has a link to it: **Notification settings**.
+- Stays quiet when Do Not Disturb is on.
+- Comes only once for each event. If wellkept runs on Windows and in WSL at the same time, only the one on Windows shows popups, with the sound chosen there. The popup about a pinned chat comes from the side where you pinned it.
+- **Show as wellkept:** without it, Windows says the popups come from PowerShell. For the right name, wellkept adds one key to your own part of the Windows registry, after you confirm. There is Undo.
+
+Popups come only while wellkept runs. They work on Windows and in WSL, not on a Mac or on Linux alone. They show the chat's title.
+
+When you stop Claude with Esc, no popup comes: you are there. **Finished** also stays quiet when Claude never answered. An error inside a helper brings none either, because the chat itself goes on.

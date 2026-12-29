@@ -1,0 +1,32 @@
+# Secrets
+.env
+.env.*
+*.pem
+.credentials.json
+
+# Local Claude Code settings (per machine)
+.claude/settings.local.json
+
+# Python
+__pycache__/
+.venv/
+dist/
+*.pyc
+
+# Node
+node_modules/
+
+# OS / editor
+.DS_Store
+.vscode/
+
+# Raw (unsanitised) fixture copies: never commit
+tests/fixtures-raw/
+
+# Build output
+web/.next/
+web/out/
+web/next-env.d.ts
+web/public/images/
+web/public/licenses.txt
+src/wellkept/static/

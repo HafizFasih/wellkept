@@ -1,0 +1,37 @@
+---
+title: "Limits and tested versions"
+description: "What wellkept was tested with, and what it can't know."
+---
+
+## What was tested
+
+| What | Tested with |
+|---|---|
+| Claude Code | 2.1.353 to 2.1.358 |
+| WSL | WSL 2 with Ubuntu |
+| Windows | Windows 11, with wellkept installed there |
+| macOS | Not tested |
+| Browsers | Edge and Chrome on Windows. Firefox and Safari weren't tested |
+
+Not every feature was tried on every version. Before wellkept deletes, moves, forks or restores something, or saves a new note, on a version it hasn't tried that with, it says so and asks you to tick a box. Edits, switches, guards, permission rules and Sync copies don't check the version. You still see each change first and can undo it.
+
+## Claude Code can change
+
+The files wellkept reads are Claude Code's own. Most aren't documented, and any update can change them. wellkept then shows less, or says that it doesn't know. It may need an update too.
+
+## What it can't know
+
+- **What is left of your plan:** Claude Code doesn't save it.
+- **Usage of deleted chats:** it goes with the chat.
+- **What you set in a terminal:** options on the command line and environment variables of a running chat.
+- **Changes inside a model:** only its name is recorded.
+- **Exact sizes of instruction files and tools:** wellkept estimates their tokens from the length of the text.
+
+## What it doesn't do
+
+- **No background work:** without `wellkept start` there are no popups and no fresh copies of kept chats. Guards and switches keep working.
+- **No syncing by itself** between Windows and WSL, or between computers.
+- **No emptying of the trash:** there is no button for it, so its folder grows.
+- **WSL has to run** for Windows to see it. wellkept never starts it.
+
+Each feature page names the limits of that feature.

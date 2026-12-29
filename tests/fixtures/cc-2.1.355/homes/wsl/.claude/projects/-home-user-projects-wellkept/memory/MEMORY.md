@@ -1,0 +1,2 @@
+- [Note A](note-a.md) — synthetic
+- [Note B](note-b.md) — synthetic

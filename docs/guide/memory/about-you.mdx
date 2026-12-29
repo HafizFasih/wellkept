@@ -1,0 +1,15 @@
+---
+title: "About you"
+description: "The one file Claude reads in every project, on each side."
+dashboard: "/memory/"
+---
+
+Kofi explains to Claude in every new project that he's a designer and that long terminal output confuses him. One file could say that once, for all projects. He has it in WSL, but not on Windows, so there he keeps explaining.
+
+## What it does
+
+- Shows your global `CLAUDE.md` on the Memory page, under "What Claude knows about you in every project", once for WSL and once for Windows.
+- Shows the files it pulls in with `@`, because those load everywhere too.
+- Lets you edit it, or write it if a side has none. You see the exact change before it is saved, and there is Undo.
+
+It is read at the start of a chat, so open chats don't see your change. It also loads everywhere, so every line in it counts in every project. Keep it short.

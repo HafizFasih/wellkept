@@ -1,0 +1,39 @@
+---
+title: "MCP servers"
+description: "What each connected server adds to your chats, when you last used it, and a switch."
+dashboard: "/inventory/?section=mcp"
+---
+
+<Note title="What is an MCP server?">
+  A connection that gives Claude tools from another program or website.
+
+  **Example:** Sara connects her calendar. Now she can ask "am I free on Friday?" and Claude looks it up. Without it, Claude can't see her calendar.
+
+  **Good to know:** Each one adds a list of its tools to every new chat, which uses a little of your usage limit. Turn off the ones you don't use.
+
+  **How to add one:** Type this in your terminal. It connects Notion; for another service, use its own name and address.
+
+  ```text
+  claude mcp add --transport http notion https://mcp.notion.com/mcp
+  ```
+</Note>
+
+Lena connected two services to claude.ai for one weekend project. She never opened them again. But every new chat in Claude Code still starts with their long lists of tools, and she pays for them each time.
+
+## What it does
+
+- Shows how many tokens each server adds to a chat. It's an estimate from what your chats recorded. It is written once per chat, then read again with every reply at a much lower price.
+- Shows when Claude last used each server, and whether it works, failed or waits for a login.
+- **Everywhere** or **Some projects:** a switch splits the servers that apply in every project from those that only apply in some, and names those projects. Applying everywhere doesn't mean it works: the line beside it counts how many are connected, failed, need a login or are off.
+- Filter by type under **Comes from**: synced from claude.ai, added by you, shared by a project, brought by a plugin, or built into Claude Code. Filter by **Last status** to find the ones that failed or need a login.
+- Every server says how to remove it.
+- Click a tool to see what it does, what Claude fills in, and the chats that used it. Most tools only show their name: Claude Code gives Claude the description when it needs the tool, and wellkept only knows what your chats recorded.
+- **Turn off:** new chats on that side get neither its tools nor its instructions, and open chats lose them within seconds. A claude.ai connector stays in your claude.ai chats.
+- Blocks a single tool. That stops Claude from using it, but saves almost no tokens.
+- **Turn off for me:** for a server from a project's shared `.mcp.json`. Your teammates keep it.
+
+wellkept never connects to a server. It never changes `~/.claude.json` either, because your login is in there. To remove a server kept in that file, it gives you Claude Code's own command to copy.
+
+<Note title="On the author's setup">
+  Two connectors that were never used added ≈18,000 tokens to every new chat.
+</Note>

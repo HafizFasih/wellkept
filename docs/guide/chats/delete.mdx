@@ -1,0 +1,18 @@
+---
+title: "Delete a chat"
+description: "Take a chat out of every list. It waits in the trash until you want it back."
+dashboard: "/chats/"
+---
+
+Lina tried an idea in a few short chats, and now they crowd her list. She opens one, clicks "Delete", reads what will go, and confirms. A week later she needs it after all, and gets it back from the Trash page.
+
+## What it does
+
+- Moves the chat to wellkept's trash, together with its helper chats and tool results. First it shows you what goes and how big it is.
+- Takes it out of Claude Code's `/resume` list, and out of Chats and Usage.
+- **Undo** or the [Trash](/trash/trash-and-undo) page brings it back with the same content, and you can resume it again. Its days in the trash don't count for Claude Code's own cleanup.
+- Works for an imported claude.ai chat too. The chat on claude.ai stays, and the next import leaves this one out for as long as it's in the trash.
+
+A chat that is open can't be deleted: Claude Code would write it again without its beginning. Close it first. A chat you pinned or keep forever needs one more tick, and the copy you keep forever stays.
+
+Deleting doesn't free up space, because the trash is never emptied. Claude's notes about the project stay, and so does what you typed in Claude Code's own prompt history. You delete one chat at a time.

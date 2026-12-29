@@ -1,0 +1,9 @@
+{
+  "name": "n8n",
+  "displayName": "n8n Tools",
+  "description": "n8n workflow-building and WhatsApp integration skills, plus a preconfigured n8n-mcp MCP server",
+  "version": "1.0.0",
+  "author": {
+    "name": "example-author"
+  }
+}

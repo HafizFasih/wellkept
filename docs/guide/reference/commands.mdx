@@ -1,0 +1,47 @@
+---
+title: "wellkept commands"
+description: "What you can type in the terminal. Everything else happens in the dashboard."
+---
+
+## wellkept start
+
+Starts wellkept on your own computer and opens the dashboard. If chats are about to be deleted by Claude Code's own cleanup, it says so here.
+
+| Option | What it does |
+|---|---|
+| `--no-browser` | Starts without opening the dashboard |
+| `--port 8123` | Uses this port. Without it, wellkept takes a free one |
+
+## wellkept open
+
+Opens the dashboard again, for example after you closed the tab. The dashboard needs a key that only this link carries, so a typed address or a bookmark shows "This page needs its key". This Guide needs no key.
+
+## wellkept status
+
+Says whether wellkept is running, at which address, and for how long.
+
+## wellkept stop
+
+Stops wellkept. Your guards and other changes keep working without it.
+
+## wellkept uninstall
+
+Lists what wellkept put on your computer and can prove is its own, then removes what you pick. Nothing changes before your last "yes". Your own data in `~/.wellkept/`, with every backup, is deleted only if you type `delete`. [Update and uninstall](/update-and-uninstall) shows what it asks, and what it leaves off.
+
+## Which version you have
+
+```sh
+wellkept --version
+```
+
+Please add it when you report a problem.
+
+## Choose how the browser opens
+
+From WSL, the dashboard opens in your Windows browser. If that doesn't work, try another way:
+
+```sh
+WELLKEPT_BROWSER=explorer wellkept start
+```
+
+The other values are `cmd` and `python`.

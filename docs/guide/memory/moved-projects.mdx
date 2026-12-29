@@ -1,0 +1,53 @@
+---
+title: "Moved projects"
+description: "You moved a project to another folder. Reconnect its chats and notes."
+dashboard: "/memory/"
+---
+
+Marta tidies up and moves her `shop` project from her desktop into a folder for client work. The next day Claude knows nothing about the project, and its chats can't be continued. They aren't deleted. Claude Code files them under the folder's full path, and that path has changed.
+
+## What it does
+
+- Finds projects whose folder is gone and that seem to be somewhere else now. It goes by the folder's name only, so you confirm each one. If you also gave the folder a new name, it can't find it.
+- **Reconnect:** moves the chats and notes to where Claude Code looks now. If the new place has notes already, both sets are joined and nothing is overwritten.
+- Puts right the project's own setting for where notes are kept, if that still names the old folder.
+- For a project that moved between Windows and WSL, it copies the notes to the other side. The originals stay, and the chats aren't copied.
+- Has Undo for both.
+
+## Try it
+
+You need this only after you moved a project's folder.
+
+<Steps>
+  <Step title="Close Claude Code there">
+    End every chat that is open in that project, in the old place and in the new one.
+  </Step>
+  <Step title="Find the project">
+    Open **Memory**, the light bulb on the left. Above the list is a line about projects that look moved. Click **Show**.
+
+    *You should see:* the project, with its old and its new folder.
+  </Step>
+  <Step title="Check that it's the same one">
+    Click **Reconnect**. wellkept matched the two folders by name only, so read both paths. If they are the same project, tick the box and click **Reconnect** again.
+
+    *You should see:* "is connected to its new folder.", and **Undo**.
+  </Step>
+  <Step title="Look in Claude Code">
+    Start Claude Code in the new folder and type `/resume`. It may first ask whether you trust the folder. That's normal after a move.
+
+    *You should see:* your old chats in the list.
+  </Step>
+</Steps>
+
+Between Windows and WSL the button is **Copy notes**. It brings the notes, not the chats.
+
+## What it costs
+
+- **Tokens:** none.
+- **What it writes:** the project's chats and notes move to another folder of Claude Code. Your project's own files stay as they are, except one setting for where notes are kept, if it still names the old folder.
+- **Undo:** yes, for both.
+
+## What it can't do
+
+- It can't find a folder that you also renamed. Give it its old name again, and wellkept can.
+- It doesn't change `~/.claude.json` or your hooks. If they still name the old folder, it tells you what to do yourself.

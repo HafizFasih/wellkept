@@ -1,0 +1,18 @@
+---
+title: "Compare both sides"
+description: "What Claude Code has in WSL and not on Windows, or the other way round."
+dashboard: "/sync/"
+---
+
+Priya copied a hook from WSL to Windows by hand. It was meant to block a dangerous command. On Windows it can't start, and Claude Code lets the command through without a word. She thinks she's protected.
+
+## What it does
+
+- Puts both sides next to each other: instruction files, skills, agents, commands, settings, hooks, MCP servers, plugins, and the notes of folders that both sides use.
+- Sorts them by what you can do: **Can be copied**, **Set up by hand** and **Same**. Different line endings count as the same.
+- Gives each thing one button with the next step. A click on the row opens its own page: what it is, where it is on each side, and why it can't be copied if so.
+- Shows its files there to read, before you copy anything. When the two sides differ, **Differences** shows what only one of them has. Keys are hidden, and files that can hold them aren't shown.
+- Says **Check first** when something names a folder or a program that the other side doesn't have.
+- Shows in red only what is on a side already and doesn't work there.
+
+The page is in the menu only if you have Claude Code both in WSL and on Windows. It copies nothing by itself. It doesn't compare skills from claude.ai, files inside plugins or login files. A second Linux in WSL wasn't tested.

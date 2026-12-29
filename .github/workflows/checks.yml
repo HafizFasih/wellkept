@@ -1,0 +1,76 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call: # by release.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: uv sync --locked
+      - run: npm --prefix web ci
+      - run: ./scripts/build.sh
+      - run: ./scripts/check.sh
+
+  # The package as people get it, then the tests.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build the dashboard
+        working-directory: web
+        run: |
+          npm.cmd ci
+          npm.cmd run build
+          Copy-Item -Recurse out ..\src\wellkept\static
+      - name: Install wellkept, start it and stop it
+        run: |
+          uv build --wheel
+          uv tool install (Get-Item dist\*.whl).FullName
+          $env:PATH = "$(uv tool dir --bin);$env:PATH"
+          wellkept --version
+          wellkept start --no-browser --port 46191
+          if ($LASTEXITCODE) { exit 1 }
+          $page = Invoke-WebRequest -UseBasicParsing http://127.0.0.1:46191/docs/chats/fork/
+          $picture = Invoke-WebRequest -UseBasicParsing http://127.0.0.1:46191/images/fork.svg
+          wellkept stop
+          if ($page.StatusCode -ne 200 -or $picture.StatusCode -ne 200) { exit 1 }
+      - name: Web tests
+        run: npm.cmd --prefix web test
+      - name: Python tests
+        run: |
+          uv sync --locked
+          uv run pytest -q -rs -p no:warnings

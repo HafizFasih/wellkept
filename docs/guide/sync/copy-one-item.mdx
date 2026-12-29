@@ -1,0 +1,53 @@
+---
+title: "Copy one item"
+description: "Bring one skill, setting or note to the other side, after a look at the change."
+dashboard: "/sync/"
+---
+
+Tariq wrote a skill in WSL that he now wants on Windows. By hand, he'd have to find two hidden folders and hope that nothing gets overwritten. Here he clicks one button, reads what will be written, and confirms.
+
+## What it does
+
+- Copies one thing at a time: a skill with all its files, an agent, a command, an output style, an instruction file, one setting or a note.
+- Shows exactly what will be written or replaced, and asks. Undo puts everything back.
+- For two different versions, **Compare** shows both, with a button for each direction.
+- Gives scripts that go to WSL the line endings Linux needs.
+- Remembers what it copied, so it can later say which side changed.
+
+## Try it
+
+<Steps>
+  <Step title="Find the thing">
+    Open **Sync**, the two arrows on the left. It's there only if you have Claude Code in WSL and on Windows. Look under **Can be copied**.
+
+    *You should see:* one row for each thing that is only on one side, or different.
+  </Step>
+  <Step title="Look before you copy">
+    Click the row to read its files. Then go back and click its **Copy to** button, which names the other side.
+
+    *You should see:* a window with the exact text it will write. Nothing is written yet.
+  </Step>
+  <Step title="Copy it">
+    Click **Copy**. If the other side has its own version, the button says **Replace**, and you see what changes.
+
+    *You should see:* a line that says it's on the other side now, and **Undo**.
+  </Step>
+  <Step title="Check it on the other side">
+    Start a new chat with Claude Code there. For a skill, type `/` and the first letters of its name.
+
+    *You should see:* the skill in the list.
+  </Step>
+</Steps>
+
+Only trying it out? Click **Undo**, then **Put back**.
+
+## What it costs
+
+- **Tokens:** none for the copy. A skill, an agent or an instruction file then adds to every new chat on that side too.
+- **What it writes:** that one thing on the other side. What was there before goes to wellkept's trash.
+- **Undo:** yes.
+
+## What it can't do
+
+- It never copies hooks, MCP servers, plugins, files that can hold keys, or settings that let Claude do more. For a guard, it sends you to Guards to make one on the other side.
+- Nothing stays in step by itself. If you change one side, copy it again.

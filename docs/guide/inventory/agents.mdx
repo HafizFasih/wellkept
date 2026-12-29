@@ -1,0 +1,34 @@
+---
+title: "Agents"
+description: "The helpers you set up for Claude, and the ones Claude Code skips."
+dashboard: "/inventory/?section=agent"
+---
+
+<Note title="What is an agent?">
+  A helper that Claude can give one kind of job to.
+
+  **Example:** Nina has a long book to check for spelling mistakes. Claude gives the job to her "proofreader" agent. It reads all the pages on its own and brings back only the list of mistakes, so her chat stays short.
+
+  **Good to know:** An agent's work counts towards your usage limit too. Claude Code also has some agents built in; wellkept lists only the added ones.
+
+  **How to make one:** Ask Claude, in your own words:
+
+  ```text
+  Create a personal agent that checks my texts for spelling mistakes and doesn't change them.
+  ```
+</Note>
+
+Grace wrote an agent that reviews her database changes. Claude never uses it. Its header has a name but no description, so Claude Code skips the file without a word.
+
+## What it does
+
+- Lists your own agents, a project's agents, and those from plugins. A switch splits them into **Everywhere** and **Some projects**.
+- Marks an agent that Claude Code skips, and says why: the `---` header can't be read, or the name or description is missing.
+- Marks two agents with the same name, because Claude Code loads only one of them.
+- **Status:** On, Off, or Skipped. An agent from a plugin says "With its plugin" or "Off with its plugin". **Turn off** hides an agent from Claude without touching its file. Your own agent goes off in all your projects, a project's agent only for you. A plugin's agent can be turned off alone too.
+- **Tokens per chat:** what an agent adds to every new chat before it is used: its name, description and tools.
+- **Edit** and delete, for your own agents, with Undo. If an edit breaks the header, wellkept warns you before it saves.
+
+**Turn off** adds one deny rule, such as `Agent(proofreader)`, to your settings. You also find it under [Permissions](/inventory/permissions); removing it there turns the agent on again. When another rule keeps an agent off, for example your team's, its page names that file and has no button.
+
+To make a new agent, ask Claude for it, or write the file in `~/.claude/agents/` yourself.

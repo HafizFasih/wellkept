@@ -1,0 +1,53 @@
+---
+title: "Search"
+description: "Find any message in any chat, on both sides, and continue from there."
+dashboard: "/chats/"
+---
+
+Chloe solved this error before. Claude helped her, some time in the summer, in one of three projects. She types two words of the error message, and there is the chat, open at the right message.
+
+## What it does
+
+- Searches the text that you and Claude wrote, in the chats of both sides. Every word must be in the message.
+- Press `/` on the Chats page to open the search box. Use the arrow keys, and Enter to open a chat.
+- Filters by project, branch and date. If you imported chats from claude.ai, a switch above the list shows all chats, or only those of Claude Code or claude.ai.
+- Sorts the list by "Latest", "Most messages" or "A–Z", and what a search found by "Best match" or "Latest". A search shows 60 messages at most: the 60 best, or the 60 newest.
+- Counts as messages what you and Claude wrote. The tools Claude used, such as commands and files, are counted on their own, at the top of a chat.
+- Opens the chat at the message you click.
+- Shows under each message about how many tokens it took: what Claude wrote and read is counted, yours is estimated.
+- **Resume this chat:** copies the command that continues it in your terminal. If its folder is gone, it says so and leaves that part out.
+- Skips a chat it can't read, and says how many it skipped.
+
+## Try it
+
+<Steps>
+  <Step title="Open the search box">
+    Open **Chats**, the speech bubble on the left, and press `/`.
+  </Step>
+  <Step title="Type what you remember">
+    One or two words are enough, for example from an error message. Fewer words find more.
+
+    *You should see:* the chats that hold them, each with a piece of the text.
+  </Step>
+  <Step title="Open one">
+    Click it, or press Enter.
+
+    *You should see:* the chat, open at that message.
+  </Step>
+  <Step title="Go on from there">
+    Click **Resume this chat**, then paste into the terminal that the page names.
+
+    *You should see:* Claude Code, with that chat open.
+  </Step>
+</Steps>
+
+## What it costs
+
+- **Tokens:** none for searching. When you resume a chat, Claude reads it again, so an old, long one takes more of your limits than a new chat.
+- **What it writes:** only wellkept's own search index, in `~/.wellkept/`.
+
+## What it can't do
+
+- It doesn't search the chats of helpers (subagents). It does search the commands Claude ran, and the first part of their output.
+- It can't find a chat that Claude Code has already deleted, unless you [kept it forever](/retention/keep-forever).
+- Keys and passwords that wellkept recognises are hidden in the results.

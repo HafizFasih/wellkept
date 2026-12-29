@@ -1,0 +1,17 @@
+---
+title: "Notes"
+description: "Read, search, correct and delete what Claude remembers about your projects."
+dashboard: "/memory/"
+---
+
+In spring, Claude noted that Sofia's shop uses PayPal. She moved to Stripe in summer. In autumn Claude still writes PayPal code, because the note is still there and nobody ever looks at those files.
+
+## What it does
+
+- Shows the notes Claude saved for every project, on both sides, and searches all of them.
+- Checks that the notes can be found. Claude starts from the list in `MEMORY.md`, so a note that isn't in it is as good as lost. wellkept also names lines that lead nowhere, links to missing notes, and notes with the same text.
+- Warns when `MEMORY.md` is too long. Claude Code loads only its first 200 lines or 25 KB.
+- **Edit note:** you see the exact change first. If other projects hold an exact copy, you can update those too.
+- **Delete note:** the note goes to wellkept's trash, and its line leaves `MEMORY.md`. Undo brings both back.
+
+Claude Code's cleanup of old chats doesn't delete notes.

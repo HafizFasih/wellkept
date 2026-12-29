@@ -1,0 +1,65 @@
+---
+title: "Compaction and Save as note"
+description: "See what Claude lost when a long chat was summarised, and keep the decisions."
+dashboard: "/chats/"
+---
+
+<Note title="What is compaction?">
+  When a chat gets too long for Claude, Claude Code replaces its older messages with a summary.
+
+  **Example:** Marco tells Claude in the morning to leave the prices alone. In the afternoon the chat is compacted, and the summary leaves that out. Claude changes the prices.
+
+  **Good to know:** Nothing is deleted from the chat's file, so wellkept can still show you the original messages. Claude itself only has the summary.
+
+  **How to choose what the summary keeps:** Compact the chat yourself, before it happens, and say what matters:
+
+  ```text
+  /compact Keep every decision we made
+  ```
+</Note>
+
+In the morning, Aiko and Claude agreed not to touch the old login page. By the afternoon the chat was so long that Claude Code replaced its first part with a summary. The summary doesn't mention the login page. At four, Claude rewrites it.
+
+![The chat's file still has the morning and the afternoon, with the rule about the login page. Claude now has a short summary of the morning, where that rule is missing, and the newest messages of the afternoon.](/images/compaction.svg)
+
+## What it does
+
+- Warns in the list under the bell when an open chat will be compacted soon, with two texts to copy into it: one asks Claude to save its key decisions, the other tells the summary what to keep.
+- Shows in the chat where it was compacted. If that happened more than once, arrows under the title jump from one place to the next. You can open the summary Claude works from, and the original messages. Nothing was deleted from the file.
+- **Save as note:** select a decision in the chat, and it becomes a note for that project. New chats there start with its line. There is Undo.
+
+## Try it
+
+Save one decision from a chat, before a summary loses it.
+
+<Steps>
+  <Step title="Open the chat">
+    Open **Chats**, the speech bubble on the left, and click the chat.
+
+    *You should see:* "Compacted once" under the title if a part was summarised. "Go to it" jumps there.
+  </Step>
+  <Step title="Look at what Claude lost">
+    At that place, click **Original messages** to read what Claude no longer has. A chat that was never compacted has no such place; the next steps work there too.
+  </Step>
+  <Step title="Select the decision">
+    Mark the sentence with your mouse. Click **Save as note**, the button that appears beside it.
+
+    *You should see:* a window with your sentence filled in, and the exact lines it will write.
+  </Step>
+  <Step title="Save it">
+    Shorten the first line if you like: Claude always sees that one. Then click **Save note**.
+
+    *You should see:* "Saved the note" with its name, and **Undo**. The next new chat in that project knows it.
+  </Step>
+</Steps>
+
+## What it costs
+
+- **Tokens:** one line in every new chat of that project. Claude opens the rest of the note only when it needs it.
+- **What it writes:** one new note, and its line in `MEMORY.md`.
+- **Undo:** yes.
+
+## What it can't do
+
+- It can't put lost messages back into a running chat. Copy the sentence into it yourself.
+- The warning goes by the chat's model and your settings files. It can't see a limit that you set in the terminal.

@@ -1,0 +1,45 @@
+---
+title: "What loads"
+description: "Which instruction files Claude reads in each project, in order, and how much they add."
+dashboard: "/inventory/?section=start"
+---
+
+<Note title="What does 'What loads' show?">
+  Which instruction files Claude really reads when a chat starts, project by project.
+
+  **Example:** Kim wrote her rules in a file, but Claude doesn't follow them. She opens What loads and sees that the file isn't on the list. Claude never read it.
+
+  **Good to know:** Having a file isn't enough. If a project has both a `CLAUDE.md` and an `AGENTS.md`, Claude normally reads only `CLAUDE.md`.
+
+  **How to check it yourself:** Type this in Claude Code and look under "Memory files".
+
+  ```text
+  /context all
+  ```
+</Note>
+
+Jonas keeps his rules in `AGENTS.md`, because his other tools read it too. Then somebody adds a short `CLAUDE.md` to the project. From that day Claude Code ignores `AGENTS.md`, and nothing tells him.
+
+| In the project's folder | Claude reads |
+|---|---|
+| Only `CLAUDE.md` | `CLAUDE.md` |
+| Only `AGENTS.md` | `AGENTS.md` |
+| Both | Only `CLAUDE.md` |
+| Both, and `CLAUDE.md` has the line `@AGENTS.md` | Both |
+
+A `CLAUDE.local.md` counts like a `CLAUDE.md` here.
+
+## What it does
+
+- Shows, for each project, the files Claude reads at the start of a chat, in the order it reads them.
+- **Tokens per chat:** what those files add up to, the biggest first. It is estimated from their length. They are sent once, then read again with every message at a much lower price.
+- Finds one project by name, or with **Files** only those where "Something left out" is true.
+- Warns when an `AGENTS.md` isn't loaded, and offers to add the one line that loads it, with Undo.
+- Warns when files pulled in with `@` can be left out, because you start Claude in a subfolder.
+- Lists files that load only when Claude opens a file in their folder.
+
+It follows the rules that Claude Code 2.1.358 showed in tests. The rules for a company's own file on a Mac weren't tested.
+
+<Note title="On the author's setup">
+  In one project, this page counted ≈27,200 tokens of instruction files at the start of every chat.
+</Note>

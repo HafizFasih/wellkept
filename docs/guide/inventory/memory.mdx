@@ -1,0 +1,29 @@
+---
+title: "Memory"
+description: "The folders where Claude keeps its notes, one for each project."
+dashboard: "/inventory/?section=memory"
+---
+
+<Note title="What is memory?">
+  Notes that Claude writes for itself, so it still knows things in your next chat.
+
+  **Example:** Ana tells Claude that her shop's prices are in euros. Claude writes that down. A week later, in a new chat, it uses euros without asking.
+
+  **Good to know:** Claude doesn't note everything, and an old note can be wrong today. You can read, correct and delete the notes on the Memory page.
+
+  **How to add a note:** Tell Claude what to remember:
+
+  ```text
+  Remember that all prices in this project are in euros.
+  ```
+</Note>
+
+Yusuf wonders why Claude knows so much about one project and nothing about another. He has never seen where Claude keeps what it learned. The list shows it: one project has a folder with 14 notes, the other has none.
+
+## What it does
+
+- Lists every project that has notes, on both sides, with how many. Claude Code also leaves empty folders behind; they are only counted below the table.
+- Opens a folder to read: each note in place, and its `MEMORY.md`. "Edit or delete" leads to the note's own page.
+- Says when a folder has no `MEMORY.md`. That file is the list Claude starts from, so without it the notes aren't found.
+
+This is the short view, next to everything else in the Inventory. To search, edit or delete notes, go to the [Memory page](/memory/notes).
