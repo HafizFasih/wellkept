@@ -16,6 +16,7 @@ classifiers = [
 dependencies = ["fastapi>=0.115", "uvicorn>=0.30"]
 
 [project.urls]
+Documentation = "https://hafizfasih.github.io/wellkept/docs/"
 Source = "https://github.com/HafizFasih/wellkept"
 Issues = "https://github.com/HafizFasih/wellkept/issues"
 

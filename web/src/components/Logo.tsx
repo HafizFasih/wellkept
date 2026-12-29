@@ -1,6 +1,8 @@
+import { asset } from "@/lib/guide";
+
 // The pictures are made from web/logo/ by the build: one for each theme, and a short one for narrow places.
 export function Logo({ height, short = false }: { height: number; short?: boolean }) {
-  const src = (theme: string) => `/logo-${theme}${short ? "-short" : ""}.png`;
+  const src = (theme: string) => asset(`/logo-${theme}${short ? "-short" : ""}.png`);
   return (
     <>
       {/* eslint-disable @next/next/no-img-element */}

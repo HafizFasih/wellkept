@@ -33,7 +33,7 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), a free p
 uv tool install wellkept
 ```
 
-New to this? [Install, step by step](https://github.com/HafizFasih/wellkept/blob/main/docs/guide/install.mdx).
+New to this? [Install, step by step](https://hafizfasih.github.io/wellkept/docs/install/).
 
 ## Start
 
@@ -41,14 +41,14 @@ New to this? [Install, step by step](https://github.com/HafizFasih/wellkept/blob
 wellkept start
 ```
 
-The dashboard opens in your browser. The Guide is inside it, the open book in the menu on the left. New here? [Take a look around](https://github.com/HafizFasih/wellkept/blob/main/docs/guide/start.mdx) in 5 minutes. That tour changes nothing.
+The dashboard opens in your browser. The [Guide](https://hafizfasih.github.io/wellkept/docs/) is inside it too, the open book in the menu on the left. New here? [Take a look around](https://hafizfasih.github.io/wellkept/docs/) in 5 minutes. That tour changes nothing.
 
 `wellkept stop` stops it, and `wellkept uninstall` removes it. It asks about everything first.
 
 ## Good to know
 
-- **Privacy:** it listens only on your own computer, needs a new key at every start, and never opens the file with your login. [Privacy](https://github.com/HafizFasih/wellkept/blob/main/docs/guide/privacy.mdx) says where that protection ends.
-- **What it touches:** the [short list](https://github.com/HafizFasih/wellkept/blob/main/docs/guide/reference/what-it-writes.mdx), or [every detail](https://github.com/HafizFasih/wellkept/blob/main/docs/details/what-it-touches.md).
+- **Privacy:** it listens only on your own computer, needs a new key at every start, and never opens the file with your login. [Privacy](https://hafizfasih.github.io/wellkept/docs/privacy/) says where that protection ends.
+- **What it touches:** the [short list](https://hafizfasih.github.io/wellkept/docs/reference/what-it-writes/), or [every detail](https://github.com/HafizFasih/wellkept/blob/main/docs/details/what-it-touches.md).
 - **Systems:** used daily on Windows 11 and WSL (Ubuntu). macOS is untested. If you try it there, please tell how it went.
 - **Claude Code changes often.** Its files aren't documented, so an update can break something here. wellkept warns before it deletes, moves or restores with a version it wasn't tested with.
 - **It can't show how much of your plan is left.** Claude Code doesn't save that.

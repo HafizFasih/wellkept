@@ -1,7 +1,7 @@
 import { evaluate } from "@mdx-js/mdx";
 import remarkGfm from "remark-gfm";
 import * as runtime from "react/jsx-runtime";
-import { guideHref, headings, openLabel, parse, plainMarkdown } from "@/lib/guide";
+import { guideHref, headings, openLabel, parse, plainMarkdown, SITE } from "@/lib/guide";
 import { FILES, PAGES, VERSION } from "@/lib/guide-files";
 import { blocks } from "./blocks";
 import { CopyPage, OpenDashboard } from "./Buttons";
@@ -35,7 +35,7 @@ export async function DocsPage({ slug }: { slug: string }) {
           </div>
           <p className="mt-3 text-lg leading-relaxed text-muted">{page.description}</p>
           <div className="mt-5 flex flex-wrap gap-2">
-            {page.dashboard && <OpenDashboard href={page.dashboard}>{openLabel(page.dashboard)}</OpenDashboard>}
+            {page.dashboard && !SITE && <OpenDashboard href={page.dashboard}>{openLabel(page.dashboard)}</OpenDashboard>}
             <div className="min-[641px]:hidden">{copy}</div>
           </div>
           <div className="md docs mt-9">

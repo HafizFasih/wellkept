@@ -27,7 +27,10 @@ const ABOUT: Record<string, string> = {
   Settings: "settings/wellkepts-own-settings",
 };
 
-export const guideHref = (slug: string) => (slug === "start" ? "/docs/" : `/docs/${slug}/`);
+/** Set only for the public docs site (scripts/site.mjs), which lies in a folder: "/wellkept". Its visitors have no dashboard. */
+export const SITE = process.env.NEXT_PUBLIC_SITE_BASE ?? "";
+export const asset = (path: string) => SITE + path;
+export const guideHref = (slug: string) => asset(slug === "start" ? "/docs/" : `/docs/${slug}/`);
 export const guideFor = (section: string, sub?: string) => guideHref(ABOUT[`${section} / ${sub}`] ?? ABOUT[section] ?? "start");
 
 /** The words on a page's button, from where it goes: "Open Guards", "Open Chats". */

@@ -52,8 +52,9 @@ GENERIC = {
     ),
 }
 
-# The one place the owner's GitHub name may stand: this exact address, and what lies below it.
-ADDRESS = re.compile(re.escape("https://github.com/HafizFasih/wellkept") + r"(?![\w-])")
+# The only places the owner's GitHub name may stand: the project's two addresses, and what lies below them.
+ADDRESSES = ("https://github.com/HafizFasih/wellkept", "https://hafizfasih.github.io/wellkept")
+ADDRESS = re.compile(f"(?:{'|'.join(map(re.escape, ADDRESSES))})" + r"(?![\w-])")
 
 PATTERNS_FILE = Path(
     os.environ.get("WELLKEPT_LEAK_PATTERNS")

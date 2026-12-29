@@ -2,7 +2,7 @@
 
 import { Logo } from "@/components/Logo";
 import { useEffect, useRef, useState } from "react";
-import { around, find, guideHref, type GuidePage, type Section } from "@/lib/guide";
+import { around, asset, find, guideHref, SITE, type GuidePage, type Section } from "@/lib/guide";
 import { useTheme } from "@/lib/useTheme";
 import { SearchDialog } from "@/components/SearchDialog";
 import { OpenDashboard } from "./Buttons";
@@ -14,6 +14,13 @@ const Icon = ({ d }: { d: string }) => (
 );
 const FIND = "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4";
 const quiet = "grid size-9 place-items-center rounded-lg text-muted hover:bg-hover hover:text-fg";
+
+/** Only on the public docs site: the way to the code, where the dashboard's button is otherwise. */
+const Code = ({ className }: { className: string }) => (
+  <a href="https://github.com/HafizFasih/wellkept" className={className}>
+    GitHub ↗
+  </a>
+);
 
 export function PageList({ pages, slug }: { pages: GuidePage[]; slug: string }) {
   const nav = useRef<HTMLElement>(null);
@@ -72,7 +79,7 @@ export function Header({ pages, slug, version }: { pages: GuidePage[]; slug: str
   return (
     <header className="sticky top-0 z-30 bar border-b border-line bg-surface">
       <div className="mx-auto flex h-14 max-w-[88rem] items-center gap-4 px-5 min-[1000px]:px-10">
-        <a href="/docs/" className="flex items-center gap-2.5">
+        <a href={guideHref("start")} className="flex items-center gap-2.5">
           <Logo height={22} />
           <span className="font-logo text-[17px] font-bold tracking-[-0.01em]">wellkept</span>
         </a>
@@ -89,14 +96,14 @@ export function Header({ pages, slug, version }: { pages: GuidePage[]; slug: str
           <button onClick={toggle} aria-label={dark ? "Light colours" : "Dark colours"} title={dark ? "Light colours" : "Dark colours"} className={quiet}>
             <Icon d={dark ? "M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 3v1M12 20v1M3 12h1M20 12h1M5.6 5.600l.7.7M17.7 17.700l.7.7M5.6 18.400l.7-.7M17.7 6.300l.7-.7" : "M20 14.500A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.500z"} />
           </button>
-          <OpenDashboard className="ml-1 rounded-lg bg-fg px-3 py-1.5 text-sm font-medium text-bg hover:opacity-90 max-[640px]:hidden">Open dashboard</OpenDashboard>
+          {SITE ? <Code className="ml-1 rounded-lg px-3 py-1.5 text-sm text-muted hover:bg-hover hover:text-fg max-[640px]:hidden" /> : <OpenDashboard className="ml-1 rounded-lg bg-fg px-3 py-1.5 text-sm font-medium text-bg hover:opacity-90 max-[640px]:hidden">Open dashboard</OpenDashboard>}
           <div className="relative min-[641px]:hidden">
             <button onClick={() => setMore(!more)} aria-expanded={more} aria-label="More" className={quiet}>
               <Icon d="M12 5v.01M12 12v.01M12 19v.01" />
             </button>
             {more && (
               <div className="pane absolute right-0 top-11 rounded-xl border border-line-strong bg-surface p-1.5 shadow-lg">
-                <OpenDashboard className="block whitespace-nowrap rounded-lg px-3 py-2 text-sm hover:bg-hover">Open dashboard</OpenDashboard>
+                {SITE ? <Code className="block whitespace-nowrap rounded-lg px-3 py-2 text-sm hover:bg-hover" /> : <OpenDashboard className="block whitespace-nowrap rounded-lg px-3 py-2 text-sm hover:bg-hover">Open dashboard</OpenDashboard>}
               </div>
             )}
           </div>
@@ -137,7 +144,7 @@ function Search({ onClose }: { onClose: () => void }) {
   const [all, setAll] = useState<Section[] | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
-    fetch("/docs/search.json").then((r) => (r.ok ? r.json() : Promise.reject())).then(setAll, () => setFailed(true));
+    fetch(asset("/docs/search.json")).then((r) => (r.ok ? r.json() : Promise.reject())).then(setAll, () => setFailed(true));
   }, []);
   return (
     <SearchDialog
@@ -145,7 +152,7 @@ function Search({ onClose }: { onClose: () => void }) {
       onClose={onClose}
       find={(q) => ({
         busy: !all && !failed,
-        message: failed ? "The search couldn't be loaded. Is wellkept still running?" : `Nothing in the guide matches “${q}”.`,
+        message: failed ? SITE ? "The search couldn't be loaded. Try again in a moment." : "The search couldn't be loaded. Is wellkept still running?" : `Nothing in the guide matches “${q}”.`,
         hits: find(all ?? [], q).map((h) => ({ key: h.href, title: h.page, more: h.heading, text: around(h.text, q), href: h.href })),
       })}
     />

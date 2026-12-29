@@ -2,7 +2,9 @@
 test: a poller of an earlier test once told the WSL gate "Ubuntu is running" in a test where it was stopped."""
 
 import os
+import sys
 import threading
+import traceback
 from pathlib import Path
 
 import pytest
@@ -48,7 +50,10 @@ def settle(but=()) -> None:
         if t is threading.main_thread() or t in but or t.name.startswith(IDLE):
             continue
         t.join(30)
-        assert not t.is_alive(), f"{t.name} is still running: close() what this test started"
+        if t.is_alive():  # with every thread's place in the code: the one it waits for may be another
+            names = {x.ident: x.name for x in threading.enumerate()}
+            stacks = "".join(f"\n--- {names.get(i, i)}\n{''.join(traceback.format_stack(f))}" for i, f in sys._current_frames().items())
+            raise AssertionError(f"{t.name} is still running: close() what this test started{stacks}")
 
 
 @pytest.fixture(autouse=True)

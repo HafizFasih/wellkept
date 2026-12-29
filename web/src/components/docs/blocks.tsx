@@ -1,5 +1,5 @@
 import { Children, isValidElement, type ComponentProps, type ReactNode } from "react";
-import { guideLink, idOf } from "@/lib/guide";
+import { asset, guideLink, idOf } from "@/lib/guide";
 import { CodeBlock } from "./Buttons";
 import { Tab, Tabs } from "./Tabs";
 
@@ -77,6 +77,8 @@ export const blocks = {
       </a>
     );
   },
+  // eslint-disable-next-line @next/next/no-img-element
+  img: ({ src, alt }: ComponentProps<"img">) => <img src={asset(String(src))} alt={alt} />,
   pre: CodeBlock,
   table: ({ children }: { children?: ReactNode }) => (
     <div className="md-table">

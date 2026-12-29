@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/images.mjs && node scripts/licenses.mjs && next build",
+    "site": "node scripts/site.mjs",
     "test": "node --no-warnings --test tests/*.test.mts"
   },
   "dependencies": {

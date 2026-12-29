@@ -30,3 +30,4 @@ web/next-env.d.ts
 web/public/images/
 web/public/licenses.txt
 src/wellkept/static/
+web/site/

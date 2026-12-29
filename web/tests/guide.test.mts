@@ -267,3 +267,15 @@ test("a settings line to copy has no comma at its end: as the last setting it wo
 test("nobody is told to empty the trash: there is no button for it", () => {
   assert.doesNotMatch(shown, /until you empty/i);
 });
+
+test("on the public docs site every address starts with the site's folder, and in the dashboard nothing changes", async () => {
+  process.env.NEXT_PUBLIC_SITE_BASE = "/wellkept";
+  const site = await import(`../src/lib/guide.ts?${"site"}`);
+  delete process.env.NEXT_PUBLIC_SITE_BASE;
+  assert.equal(site.guideHref("start"), "/wellkept/docs/");
+  assert.equal(site.guideLink("/inventory/guards#try-it"), "/wellkept/docs/inventory/guards/#try-it");
+  assert.equal(site.asset("/images/fork.svg"), "/wellkept/images/fork.svg");
+  const here = await import("../src/lib/guide.ts");
+  assert.equal(here.guideHref("start"), "/docs/");
+  assert.equal(here.asset("/images/fork.svg"), "/images/fork.svg");
+});

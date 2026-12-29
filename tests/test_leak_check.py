@@ -275,13 +275,15 @@ def test_personal_patterns_run_repo_wide_with_only_author_and_scope_allowed(tmp_
 def test_only_the_projects_own_public_address_may_hold_the_handle(tmp_path):
     handle = "Hafiz" + "Fa" + "sih"
     me, home = [handle.lower()], f"https://github.com/{handle}/wellkept"
-    fine = f"git clone {home}.git\nSee {home}/issues, or [here]({home}).\n"
+    site = f"https://{handle.lower()}.github.io/wellkept"
+    fine = f"git clone {home}.git\nSee {home}/issues, or [here]({home}).\nRead {site}/docs/install/.\n"
     leaks = {
         "a.md": f"https://github.com/{handle}",
         "b.md": f"{home}-private",
         "c.md": f"https://github.com/{handle}/other",
         "d.md": f"{home} by {handle}",  # next to the address
         "e.md": f"https://github.com.example.org/{handle}/wellkept",
+        "f.md": f"https://{handle.lower()}.github.io/other",
     }
     repo = git_repo(tmp_path, {"ok.md": fine, **leaks})
     assert staged_hits(repo, me) == {n: ["personal pattern"] for n in leaks}
