@@ -6,6 +6,7 @@ import socket
 import subprocess
 import sys
 import urllib.request
+from pathlib import Path
 
 import pytest
 
@@ -310,6 +311,48 @@ def test_the_server_stops_even_when_it_cant_write_that_down(tmp_path, monkeypatc
     runfile.write({"pid": os.getpid(), "port": 1, "token": "x"})
     monkeypatch.setattr(runfile, "write", lambda d: (_ for _ in ()).throw(PermissionError("in use")))
     server.note_stopping()
+
+
+@pytest.fixture
+def in_use(monkeypatch, tmp_path):
+    """Windows refuses to delete or open a file while another program, such as a virus scanner, looks at it."""
+    from wellkept import runfile
+
+    monkeypatch.setenv("WELLKEPT_HOME", str(tmp_path / "wk"))
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    runfile.write({"pid": os.getpid(), "port": 1, "token": "x"})
+
+    def times(name, n):
+        real, left = getattr(Path, name), [n]
+
+        def call(self, *a, **k):
+            if self.name == "run.json" and left[0]:
+                left[0] -= 1
+                raise PermissionError(13, "in use")
+            return real(self, *a, **k)
+
+        monkeypatch.setattr(Path, name, call)
+
+    return times
+
+
+def test_run_json_is_removed_and_read_though_another_program_looks_at_it(in_use):
+    from wellkept import runfile
+
+    in_use("read_text", 3)
+    assert runfile.read()["token"] == "x"
+    in_use("unlink", 3)
+    runfile.remove()
+    assert not runfile.path().exists()
+
+
+def test_a_server_that_has_ended_is_not_called_busy_when_its_file_stayed(home, stop, monkeypatch):
+    """Seen on GitHub's Windows: stop waited 20 seconds for a file nobody was going to delete any more."""
+    from wellkept import cli
+
+    monkeypatch.setattr(cli, "_api", lambda *a, **k: {"ok": True})
+    code, out = stop(pid=os.getpid(), started="12345")  # that process has ended: this pid is another program's
+    assert code == 0 and "wellkept stopped" in out.out and not (home / "run.json").exists()
 
 
 def test_version_is_what_a_bug_report_asks_for(capsys):

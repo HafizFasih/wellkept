@@ -2,6 +2,7 @@
 
 import json
 import os
+import time
 from pathlib import Path
 
 
@@ -27,9 +28,19 @@ def write(data: dict) -> None:
     os.replace(tmp, path())
 
 
+def _patient(look):
+    """Windows refuses while another program (`stop` itself, a virus scanner) has the file open, for a moment."""
+    for _ in range(20):
+        try:
+            return look()
+        except PermissionError:
+            time.sleep(0.1)
+    return look()
+
+
 def read() -> dict | None:
     try:
-        return json.loads(path().read_text(encoding="utf-8"))
+        return json.loads(_patient(lambda: path().read_text(encoding="utf-8")))
     except (FileNotFoundError, json.JSONDecodeError):
         return None
 
@@ -45,4 +56,4 @@ def process(folder: Path) -> tuple[int, str] | None:
 
 
 def remove() -> None:
-    path().unlink(missing_ok=True)
+    _patient(lambda: path().unlink(missing_ok=True))

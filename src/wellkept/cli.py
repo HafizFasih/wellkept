@@ -1,6 +1,7 @@
 """wellkept start | stop | status | open | uninstall."""
 
 import argparse
+import contextlib
 import json
 import os
 import socket
@@ -228,7 +229,8 @@ def cmd_stop(args) -> int:
         print("wellkept is not running.")
         return 0
     accepted = _api(info, "POST", "/api/shutdown") is not None
-    if not _wait(lambda: runfile.read() is None, PATIENCE * 4 if accepted else PATIENCE):
+    # Once accepted, a server that has ended counts too: on Windows it can't always delete its file.
+    if not _wait(lambda: runfile.read() is None or (accepted and _server(info) == "gone"), PATIENCE * 4 if accepted else PATIENCE):
         if accepted:  # perhaps in the middle of a save: never end it for that
             print("wellkept is stopping, but still finishing something. If it isn't gone in a minute, run `wellkept stop` again.", file=sys.stderr)
             return 1
@@ -250,6 +252,9 @@ def cmd_stop(args) -> int:
             return 1
         runfile.remove()
     _wait(lambda: _server(info) != "ours", PATIENCE)  # on Windows its files are in use until it has really ended
+    with contextlib.suppress(OSError):  # `start` tidies up as well
+        if (left := runfile.read()) and left.get("token") == info.get("token"):  # not the file of a server started since
+            runfile.remove()
     print("wellkept stopped.")
     return 0
 
