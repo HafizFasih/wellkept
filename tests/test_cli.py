@@ -361,3 +361,70 @@ def test_version_is_what_a_bug_report_asks_for(capsys):
     with pytest.raises(SystemExit) as end:
         cli.main(["--version"])
     assert end.value.code == 0 and capsys.readouterr().out == f"wellkept {__version__}\n"
+
+
+NO_WINDOWS = [OSError(5, "Input/output error"), FileNotFoundError(2, "No such file"), subprocess.TimeoutExpired("cmd.exe", 1), 1]
+
+
+@pytest.fixture(params=NO_WINDOWS, ids=["interop-broken", "not-on-path", "hangs", "exit-code"])
+def no_browser(request, tmp_path, monkeypatch):
+    """WSL that can't start a Windows program (seen on a real laptop: OSError 5 from cmd.exe)."""
+    from wellkept import cli
+
+    def run(cmd, **kw):
+        if isinstance(request.param, int):
+            return subprocess.CompletedProcess(cmd, request.param)
+        raise request.param
+
+    monkeypatch.setenv("WELLKEPT_HOME", str(tmp_path))
+    monkeypatch.setenv("WELLKEPT_BROWSER", "cmd")
+    monkeypatch.setattr(cli.subprocess, "run", run)
+    info = {"port": 1, "token": "the-key", "pid": os.getpid()}
+    monkeypatch.setattr(cli, "_running", lambda: info)
+    return info
+
+
+def test_open_gives_the_link_when_the_browser_cant_be_opened(no_browser, capsys):
+    from wellkept import cli
+
+    assert cli.main(["open"]) == 1
+    out = capsys.readouterr()
+    assert "http://127.0.0.1:1/#t=the-key" in out.out
+    assert "Opened" not in out.out and "Don't share" in out.out
+
+
+def test_start_goes_on_when_the_browser_cant_be_opened(no_browser, monkeypatch, capsys):
+    """The server runs, so it is no failure, and the warning about chats must still come."""
+    from wellkept import cli
+
+    monkeypatch.setattr(cli, "_api", lambda info, method, path, timeout=1.5: {"ok": True} if path == "/api/status" else None)
+    monkeypatch.setattr(cli.runfile, "read", lambda: no_browser)
+    assert cli.main(["start"]) == 0
+    out = capsys.readouterr().out
+    assert "http://127.0.0.1:1/#t=the-key" in out and "about to be deleted" in out
+
+
+def test_the_key_isnt_printed_when_the_browser_opens(monkeypatch, capsys):
+    from wellkept import cli
+
+    monkeypatch.setenv("WELLKEPT_BROWSER", "cmd")
+    monkeypatch.setattr(cli.subprocess, "run", lambda cmd, **kw: subprocess.CompletedProcess(cmd, 0))
+    monkeypatch.setattr(cli, "_running", lambda: {"port": 1, "token": "the-key", "pid": 1})
+    assert cli.main(["open"]) == 0
+    assert "the-key" not in capsys.readouterr().out
+
+
+def test_explorers_exit_code_says_nothing(monkeypatch):
+    from wellkept import cli
+
+    monkeypatch.setenv("WELLKEPT_BROWSER", "explorer")
+    monkeypatch.setattr(cli.subprocess, "run", lambda cmd, **kw: subprocess.CompletedProcess(cmd, 1))
+    assert cli.open_browser("http://127.0.0.1:1/") == "explorer"
+
+
+def test_no_browser_at_all(monkeypatch):
+    from wellkept import cli
+
+    monkeypatch.setenv("WELLKEPT_BROWSER", "python")
+    monkeypatch.setattr(cli.webbrowser, "open", lambda url: False)
+    assert cli.open_browser("http://127.0.0.1:1/") is None

@@ -9,7 +9,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from wellkept import wsl
+from wellkept import writes, wsl
 from wellkept.homes import _is_wsl
 
 QUIET = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL, "stdin": subprocess.DEVNULL}
@@ -18,6 +18,13 @@ QUIET = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL, "stdin": su
 def launch(path: Path) -> str:
     """Show `path` in Explorer (WSL, Windows), Finder (macOS) or the default file manager."""
     wsl.check(path)
+    try:
+        return _launch(path)
+    except (OSError, subprocess.SubprocessError) as e:  # e.g. WSL can't start Windows programs just now
+        raise writes.WriteRefused("Couldn't open the folder: the file manager didn't start.", "no-file-manager") from e
+
+
+def _launch(path: Path) -> str:
     if _is_wsl():
         # Explorer needs a Windows path: \\wsl.localhost\... for WSL files, C:\... for /mnt/c.
         win = subprocess.run(["wslpath", "-w", str(path)], capture_output=True, text=True, check=True).stdout.strip()

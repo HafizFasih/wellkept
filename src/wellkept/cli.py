@@ -50,18 +50,22 @@ def _is_wsl() -> bool:
         return False
 
 
-def open_browser(url: str) -> str:
-    """Open url (with its #fragment) in the user's browser. Returns the method used."""
+def open_browser(url: str) -> str | None:
+    """Open url (with its #fragment) in the user's browser. Returns the method used, None when it didn't work."""
     method = os.environ.get("WELLKEPT_BROWSER") or ("cmd" if _is_wsl() else "python")
-    quiet = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
-    if method == "explorer":
-        subprocess.run(["explorer.exe", url], **quiet)  # exit code is always 1; ignore
-    elif method == "cmd":
-        # cwd on /mnt/c avoids cmd.exe's "UNC paths are not supported" warning.
-        subprocess.run(["cmd.exe", "/c", "start", '""', url], cwd="/mnt/c", **quiet)
-    else:
-        webbrowser.open(url)
-    return method
+    quiet = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL, "timeout": 20}
+    try:
+        if method == "explorer":
+            subprocess.run(["explorer.exe", url], **quiet)  # exit code is always 1; ignore
+            opened = True
+        elif method == "cmd":
+            # cwd on /mnt/c avoids cmd.exe's "UNC paths are not supported" warning.
+            opened = subprocess.run(["cmd.exe", "/c", "start", '""', url], cwd="/mnt/c", **quiet).returncode == 0
+        else:
+            opened = webbrowser.open(url)
+    except (OSError, subprocess.SubprocessError):  # WSL can lose its way to Windows programs, or have it turned off
+        return None
+    return method if opened else None
 
 
 def _spawn_server(port: int) -> None:
@@ -176,9 +180,15 @@ def cmd_start(args) -> int:
     return 0
 
 
-def _open(info: dict) -> None:
-    method = open_browser(f"{_base(info)}/#t={info['token']}")
-    print(f"Opened the dashboard ({method}).")
+def _open(info: dict) -> bool:
+    url = f"{_base(info)}/#t={info['token']}"
+    if method := open_browser(url):
+        print(f"Opened the dashboard ({method}).")
+        return True
+    # The only place the key is printed: without it there would be no way in.
+    print(f"Couldn't open your browser. Open this link in it yourself:\n\n  {url}\n")
+    print("Don't share the link: it holds the key to your dashboard, until wellkept stops.")
+    return False
 
 
 def cmd_open(args) -> int:
@@ -186,8 +196,7 @@ def cmd_open(args) -> int:
     if not info:
         print("wellkept is not running. Run `wellkept start`.", file=sys.stderr)
         return 1
-    _open(info)
-    return 0
+    return 0 if _open(info) else 1
 
 
 def _server(info: dict) -> str:

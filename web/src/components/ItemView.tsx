@@ -365,7 +365,7 @@ export function ItemView({ item, speed, guard, log, logFailed, guardMs, server, 
                   onClick={() =>
                     api.revealItem(item.id).then(
                       () => toast("Opening the folder…", "info"),
-                      (e) => toast(e instanceof Refused ? "This item is no longer on disk. Read again to refresh." : "Couldn't open the folder."),
+                      (e) => toast(!(e instanceof Refused) ? "Couldn't open the folder." : e.code === "not-found" ? "This item is no longer on disk. Read again to refresh." : e.detail),
                     )
                   }
                   title="Open the folder that holds this item, with it selected"
