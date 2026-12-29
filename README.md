@@ -2,7 +2,11 @@
 
 **Your Claude Code setup, well kept.** See what Claude Code keeps on your computer, and fix it with Undo.
 
+![The Overview: a missing script and 5 chats about to be deleted, what each new chat starts with, and which projects used the most.](https://github.com/HafizFasih/wellkept/raw/main/docs/images/overview.png)
+
 Aisha uses Claude Code every day. One morning she looks for a chat from last month, the one where they solved the payment bug. It's gone: Claude Code deletes a chat 30 days after its last use, unless you change that. She starts wellkept, and a page opens in her browser. It shows which chats go next, and she keeps the important ones. It also shows that two connected services she never used add thousands of tokens to every new chat. She turns them off, with one click to undo it.
+
+![The Retention page: 5 chats will be deleted within 7 days, among them the one about the payment bug, in 3 days.](https://github.com/HafizFasih/wellkept/raw/main/docs/images/retention.png)
 
 It's free, and it runs only on your computer. No account, no telemetry, no AI inside.
 
@@ -18,6 +22,8 @@ It's free, and it runs only on your computer. No account, no telemetry, no AI in
 - **Windows and WSL together.** Both sides in one place, with what differs between them.
 
 Before wellkept changes a file of Claude Code's, you see exactly what will change. It keeps a backup, and there is Undo.
+
+![The window before a change: turning off the calendar service, with the exact lines that go into settings.json.](https://github.com/HafizFasih/wellkept/raw/main/docs/images/confirm.png)
 
 ## Install
 
