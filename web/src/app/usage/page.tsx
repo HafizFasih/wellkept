@@ -7,6 +7,7 @@ import { OrderSwitch } from "@/components/OrderSwitch";
 import { arrange, orderOf, usedLine } from "@/lib/order";
 import { allOf } from "@/lib/search";
 import { Explain } from "@/components/Explain";
+import { nothingIn } from "@/lib/side";
 import { Rail } from "@/components/Rail";
 import { TopBar } from "@/components/TopBar";
 import { HeadSkeleton, RowsSkeleton } from "@/components/Skeleton";
@@ -154,6 +155,7 @@ export default function UsagePage() {
   };
 
   const reading = !!data?.index.running && !data.homes.length;
+  const none = data && !data.index.running ? nothingIn(view.home, data.homes.map((h) => h.id), "chats", data.stopped) : "";
   const projects = data?.projects ?? [];
   const project = projects.find((p) => p.home === view.in && p.cwd === view.project);
   const chat = project?.chats.find((c) => c.session === view.chat);
@@ -214,7 +216,7 @@ export default function UsagePage() {
             };
           }}
           placeholder={view.project ? "Search its chats" : "Search projects and chats"}
-          homes={data?.homes ?? []} home={view.home} onHome={(home) => update({ home })} onReload={reindex} stopped={data?.stopped} />
+          homes={data?.sides} home={view.home} onHome={(home) => update({ home })} onReload={reindex} stopped={data?.stopped} />
         <main className="mx-auto max-w-6xl px-6 pb-24 pt-10">
           {error ? (
             <div className="fade-in mx-auto mt-16 max-w-md rounded-xl border border-line bg-surface p-8">
@@ -244,7 +246,7 @@ export default function UsagePage() {
               ) : view.project && !project ? (
                 <Empty title={`${name} wasn't used ${when(view.period)}.`} />
               ) : !projects.length ? (
-                <Empty title={`No chats ${when(view.period)}.`} />
+                (none ? <Empty title={none} hint="Once you use Claude Code there, its usage shows up here." /> : <Empty title={`No chats ${when(view.period)}.`} hint={view.home === "all" ? "Pick another period." : undefined} />)
               ) : project && chat ? (
                 <ChatPage key={chat.id} chat={chat} project={project} period={view.period} />
               ) : project ? (
@@ -312,11 +314,11 @@ function Up({ children, ...go }: Go & { children: ReactNode }) {
   );
 }
 
-function Empty({ title }: { title: string }) {
+function Empty({ title, hint = "Pick another period, or Both at the top." }: { title: string; hint?: string }) {
   return (
     <section aria-live="polite" className="mt-8">
       <h1 className={SMALLER}>{title}</h1>
-      <p className="mt-4 text-lg text-muted">Pick another period, or Both at the top.</p>
+      <p className="mt-4 text-lg text-muted">{hint}</p>
     </section>
   );
 }

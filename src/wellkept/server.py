@@ -141,6 +141,14 @@ def create_app(
                 out.append({"name": d, "at": read_at.get(h.id), "sure": up is False})
         return out
 
+    def sides(*with_data: str) -> list[dict]:
+        """What the page's switch offers: every side found, also an empty one, and one that isn't found now
+        (a stopped WSL) while the page still lists something of it."""
+        out = {h.id: h.label for h in found_homes()}
+        for i in with_data:
+            out.setdefault(i, i)
+        return [{"id": i, "label": label} for i, label in sorted(out.items(), key=lambda x: (x[0] == "windows", x[0]))]
+
     shared, writes_seen = Shared(), [0]
 
     def from_chats(name: str, build: Callable[[], dict], *asked) -> dict:
@@ -248,6 +256,7 @@ def create_app(
             reindex_in_background()
         f = dict(source=source or None, home=home or None, project=project or None, branch=branch or None, since=since or None, until=until or None)
         out = {"index": dict(chats), "stopped": stopped(), "facets": sessions.facets(db, home=f["home"], project=f["project"])}
+        out["sides"] = sides(*out["facets"]["homes"])
         if q.strip():
             out["hits"] = sessions.search(db, q, sort=sort, **f)
             sessions.mark_gone(found_homes(), [x["session"] for x in out["hits"]])
@@ -259,7 +268,8 @@ def create_app(
     def get_watch(home: str = "") -> dict:
         if not db.exists() and not chats["running"]:
             reindex_in_background()
-        return {"index": dict(chats), "stopped": stopped(), **watch.summary(db, home=home or None)}
+        out = watch.summary(db, home=home or None)
+        return {"index": dict(chats), "stopped": stopped(), "sides": sides(*(s["home"] for s in out["starts"])), **out}
 
     dollars = Kept(lambda: ccusage.build(found_homes()))  # not in `pages`: slow, and nobody needs it before it's asked for
 
@@ -267,7 +277,8 @@ def create_app(
     def get_usage(home: str = "", since: str = "", until: str = "") -> dict:
         if not chats["running"] and (not db.exists() or abs(usage_clock() - read_last["at"]) > USAGE_FRESH):
             reindex_in_background()  # the page asks again until it's done
-        return {"index": dict(chats), "stopped": stopped(), **from_chats("usage", lambda: usage.summary(db, home=home or None, since=since or None, until=until or None), home, since, until)}
+        out = from_chats("usage", lambda: usage.summary(db, home=home or None, since=since or None, until=until or None), home, since, until)
+        return {"index": dict(chats), "stopped": stopped(), "sides": sides(*(h["id"] for h in out["homes"])), **out}
 
     @app.get("/api/usage/dollars")
     def get_dollars(fresh: bool = False) -> dict:
@@ -510,7 +521,8 @@ def create_app(
 
     @app.get("/api/memory")
     def get_memory(fresh: bool = False) -> dict:
-        return pages["memory"].get(fresh)
+        out = pages["memory"].get(fresh)
+        return {**out, "sides": sides(*(f["home"] for f in out["folders"]))}
 
     @app.get("/api/sync")
     def get_sync(fresh: bool = False) -> dict:

@@ -6,6 +6,7 @@ import { shortPath } from "@/lib/describe";
 import { allOf, fromMark } from "@/lib/search";
 import { orderOf } from "@/lib/order";
 import { sources, type Source } from "@/lib/chatSource";
+import { nothingIn } from "@/lib/side";
 import { skippedText } from "@/lib/skipped";
 import { Rail } from "@/components/Rail";
 import { HeadSkeleton, RowsSkeleton } from "@/components/Skeleton";
@@ -130,7 +131,6 @@ export default function ChatsPage() {
     load(view);
   };
 
-  const homes = (data?.facets.homes ?? []).map((id) => ({ id, label: id }));
   const projects = (data?.facets.projects ?? []).filter((p) => !view.home || view.home === "all" || p.home === view.home);
   const imported = data?.facets.imported ?? 0;
   const inAll = !view.home || view.home === "all"; // claude.ai chats are in neither home
@@ -141,6 +141,7 @@ export default function ChatsPage() {
   const filtered = !!(view.project || view.branch || view.since || view.until);
   const filters = [view.home, view.project, view.branch, view.since, view.until, view.source, view.sort, view.q].join("\n");
   const idx = data?.index;
+  const none = data && !idx?.running && view.source !== "claude-ai" ? nothingIn(view.home ?? "", data.facets.homes, "chats", data.stopped) : "";
 
   return (
     <div className="flex">
@@ -149,7 +150,7 @@ export default function ChatsPage() {
         <TopBar
           section="Chats"
           sub={view.q ? `“${view.q}”` : undefined}
-          homes={homes}
+          homes={data?.sides}
           home={view.home || "all"}
           onHome={(id) => update({ home: id === "all" ? "" : id, project: "", branch: "", source: "" })}
           q={view.q ?? ""}
@@ -185,7 +186,7 @@ export default function ChatsPage() {
                   <h1
                     className="text-balance font-display text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold leading-[1.02] tracking-[-0.035em]"
                   >
-                    <CountUp to={chatCount} /> chats you can search.
+                    {none || <><CountUp to={chatCount} /> chats you can search.</>}
                   </h1>
                 ) : (
                   <HeadSkeleton line={false} />
@@ -197,7 +198,9 @@ export default function ChatsPage() {
                       : "Reading chats…"
                     : idx?.error
                       ? "The index couldn't be updated. Check ~/.wellkept/log.txt."
-                      : "Every word you and Claude wrote, across both homes" + (imported ? " and claude.ai" : "") + ". Press / to search."}
+                      : none
+                        ? "Once you use Claude Code there, its chats show up here."
+                        : "Every word you and Claude wrote" + (data && data.sides.length < 2 ? "" : ", across both homes") + (imported ? " and claude.ai" : "") + ". Press / to search."}
                 </p>
                 {skippedText(idx?.last) && <p className="mt-2 text-sm text-muted">{skippedText(idx?.last)}</p>}
               </section>
@@ -253,7 +256,7 @@ export default function ChatsPage() {
                   <RowsSkeleton rows={8} />
                 ) : source?.id === "claude-ai" && !inAll ? (
                   <p className="rounded-xl border border-line bg-surface px-6 py-10 text-center text-muted">Your claude.ai chats belong to neither WSL nor Windows. Choose Both at the top to see them.</p>
-                ) : data.hits ? (
+                ) : none ? null : data.hits ? (
                   <Hits hits={data.hits} newest={orderOf("hits", view.sort ?? "") === "latest"} filters={filters} q={view.q ?? ""} onOpen={(id) => location.assign(`/chat/?msg=${id}`)} />
                 ) : (
                   <SessionList list={data.sessions ?? []} byMessages={orderOf("chats", view.sort ?? "") === "messages"} filters={filters} onOpen={(id) => location.assign(`/chat/?id=${id}`)} />

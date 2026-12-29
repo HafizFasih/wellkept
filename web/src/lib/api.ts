@@ -129,6 +129,7 @@ export type GlobalPreview = { confirm_id: string; diff: string[]; created?: bool
   guard?: string | null }; // undoing a guard: what happens, in words
 export type Memory = {
   generated_at: number;
+  sides: { id: string; label: string }[]; // for the switch: also a side with nothing in it
   read: ReadInfo;
   stopped: StoppedDistro[];
   global: GlobalFile[];
@@ -180,6 +181,7 @@ export type IndexState = { running: boolean; done: number; total: number; error:
 export type Chats = {
   index: IndexState;
   stopped: StoppedDistro[];
+  sides: { id: string; label: string }[]; // for the switch: also a side with nothing in it
   facets: { projects: { cwd: string; home: string; chats: number }[]; branches: string[]; homes: string[]; imported: number };
   hits?: ChatHit[];
   sessions?: ChatSession[];
@@ -302,11 +304,12 @@ export type RestorePreview = {
   older_folder: string | null;
 };
 
-export type Watch = { index: IndexState; stopped: StoppedDistro[]; starts: WatchStart[]; changes: WatchChange[]; updates: WatchUpdate[]; hours: WatchHour[] };
+export type Watch = { index: IndexState; stopped: StoppedDistro[]; sides: { id: string; label: string }[]; starts: WatchStart[]; changes: WatchChange[]; updates: WatchUpdate[]; hours: WatchHour[] };
 
 export type Usage = {
   index: IndexState;
   stopped: StoppedDistro[];
+  sides: { id: string; label: string }[]; // for the switch: also a side with nothing in it
   homes: { id: string; label: string }[];
   starts: { home: string; low: number; high: number; chats: number }[]; // tokens at the first reply, as recorded
   replies: number;

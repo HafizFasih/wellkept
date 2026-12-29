@@ -7,6 +7,7 @@ import { LiveBell } from "@/components/LiveBell";
 import { guideFor } from "@/lib/guide";
 import { stoppedNote, updated as ago, type StoppedDistro } from "@/lib/kept";
 import { opensSearch } from "@/lib/search";
+import { sideOptions } from "@/lib/side";
 import { GUIDE, toGuide } from "@/lib/tabs";
 import type { Updated } from "@/lib/useKept";
 import { useTheme } from "@/lib/useTheme";
@@ -77,10 +78,7 @@ export function TopBar({ section, sub, homes = [], home, onHome, q, onQ, find, o
     } catch {} // only a convenience
   }, []);
 
-  const options = [
-    { id: "all", label: "Both" },
-    ...[...(homes.length ? homes : last)].sort((a, b) => Number(a.id === "windows") - Number(b.id === "windows")).map((h) => ({ id: h.id, label: h.id === "windows" ? "Windows" : h.id.startsWith("wsl") ? "WSL" : h.label })),
-  ];
+  const options = sideOptions(homes.length ? homes : last, home);
 
   const note = stoppedNote(stopped, Date.now());
 
@@ -92,7 +90,7 @@ export function TopBar({ section, sub, homes = [], home, onHome, q, onQ, find, o
         {sub && <span className="text-muted"> / {sub}</span>}
       </p>
       <div className="ml-auto flex flex-wrap items-center justify-end gap-x-2 gap-y-1 lg:flex-1 lg:flex-nowrap">
-        {onHome && <div role="radiogroup" aria-label="Which home" className="flex rounded-lg border border-line bg-bg p-0.5 text-sm">
+        {onHome && options.length > 0 && <div role="radiogroup" aria-label="Which home" className="flex rounded-lg border border-line bg-bg p-0.5 text-sm">
           {options.map((o) => (
             <button
               key={o.id}

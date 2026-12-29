@@ -7,6 +7,7 @@ import { around } from "@/lib/guide";
 import { allOf } from "@/lib/search";
 import { OrderSwitch } from "@/components/OrderSwitch";
 import { arrange, orderOf } from "@/lib/order";
+import { nothingIn } from "@/lib/side";
 import { useKept } from "@/lib/useKept";
 import { NOTE_TYPE, shortPath } from "@/lib/describe";
 import { exactChanges, placeOf, undoWords } from "@/lib/place";
@@ -242,7 +243,7 @@ export default function MemoryPage() {
         <TopBar
           section="Memory"
           sub={results ? "Search" : view.list === "problems" ? "Problems" : view.list === "info" ? "Worth knowing" : view.list === "trash" ? "Recently deleted" : current ? shortPath(current.project, 2) : undefined}
-          homes={homes}
+          homes={mem?.sides}
           home={view.home}
           onHome={(id) => update({ home: id, folder: null, type: "" })}
           q={q}
@@ -277,7 +278,7 @@ export default function MemoryPage() {
               <section aria-live="polite" className="max-w-3xl">
                 {mem ? (
                   <h1 className="text-balance font-display text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold leading-[1.02] tracking-[-0.035em]">
-                    <CountUp to={notes.length} /> notes in <CountUp to={withNotes.length} /> projects.
+                    {nothingIn(view.home, mem.notes.map((n) => n.home), "notes", mem.stopped) || <><CountUp to={notes.length} /> notes in <CountUp to={withNotes.length} /> projects.</>}
                   </h1>
                 ) : (
                   <HeadSkeleton>{waiting}</HeadSkeleton>
@@ -368,7 +369,7 @@ export default function MemoryPage() {
                 ) : (
                   <>
                     {current && <PlaceLine folder={current} notes={notesBy(current.id).length} ask={askRepo} />}
-                    <NoteTable list={shown} filters={[view.home, view.folder, view.type, view.sort, q].join("\n")} folders={folders} issues={issues} onOpen={(id) => update({ note: id })} />
+                    {notes.length > 0 && <NoteTable list={shown} filters={[view.home, view.folder, view.type, view.sort, q].join("\n")} folders={folders} issues={issues} onOpen={(id) => update({ note: id })} />}
                     {current && (
                       <FolderView
                         folder={current}

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { api, ApiError, ERRORS, type Watch } from "@/lib/api";
 import { dateOf as date, dayOf, days, events, fresh, headline, SETTINGS, show, startLine, why, type Day, type Field, type WatchEvent, type WatchStart } from "@/lib/watch";
 import { weekFrom, weekName, weekDays, weeksWith } from "@/lib/week";
-import { sideName } from "@/lib/side";
+import { nothingIn, sideName } from "@/lib/side";
 import { Explain } from "@/components/Explain";
 import { Rail } from "@/components/Rail";
 import { HeadSkeleton, RowsSkeleton } from "@/components/Skeleton";
@@ -99,7 +99,7 @@ export default function VersionsPage() {
     <div className="flex">
       <Rail active="versions" />
       <div className="min-w-0 flex-1">
-        <TopBar section="Versions" homes={homes} home={home} onHome={pick} onReload={reindex} stopped={data?.stopped} />
+        <TopBar section="Versions" homes={data?.sides} home={home} onHome={pick} onReload={reindex} stopped={data?.stopped} />
         <main className="mx-auto max-w-6xl px-6 pb-24 pt-10">
           {error ? (
             <div className="fade-in mx-auto mt-16 max-w-md rounded-xl border border-line bg-surface p-8">
@@ -121,7 +121,7 @@ export default function VersionsPage() {
                   </>
                 ) : (
                   <>
-                    <h1 className="font-display text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold leading-[1.02] tracking-[-0.035em]">No replies yet.</h1>
+                    <h1 className="font-display text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold leading-[1.02] tracking-[-0.035em]">{nothingIn(home, sides, "chats", data.stopped) || "No replies yet."}</h1>
                     <p className="mt-4 text-lg text-muted">Once you chat with Claude Code, its version and settings show up here, day by day.</p>
                   </>
                 )}

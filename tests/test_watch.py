@@ -616,7 +616,7 @@ def test_api_needs_the_token_and_never_shows_account_fields(tmp_path, wsl):
     r = c.get("/api/watch", headers=h)
     assert r.status_code == 200
     body = r.json()
-    assert set(body) == {"index", "stopped", "starts", "changes", "updates", "hours"}
+    assert set(body) == {"index", "stopped", "sides", "starts", "changes", "updates", "hours"}
     assert body["changes"][0]["to"] == "medium"
     assert ACCOUNT not in r.text and "accountUuid" not in r.text
     assert (
