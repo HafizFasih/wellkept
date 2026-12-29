@@ -1,3 +1,4 @@
+import type { Updates } from "./updates";
 import type { Compaction } from "./compaction";
 import type { GuardPreview, GuardRemoval, Guards, NewGuard } from "./guards";
 import type { ReadInfo, Reading, StoppedDistro } from "./kept";
@@ -444,6 +445,8 @@ export const api = {
   popupExample: (kind: PopupKind) => call<{ shown: boolean }>("POST", "/api/live/popup/example", { kind }),
   settings: () => call<OwnSettings>("GET", "/api/settings"),
   popup: (kind: PopupKind, on: boolean) => call<{ on: boolean }>("POST", "/api/live/popup", { kind, on }),
+  updates: () => call<Updates>("GET", "/api/live/updates"),
+  setUpdates: (on: boolean) => call<Updates>("POST", "/api/live/updates", { on }),
   revealOwn: () => call<{ ok: boolean }>("POST", "/api/settings/reveal"),
   sender: () => call<{ sender: Sender | null }>("GET", "/api/live/sender"),
   senderPreview: (on: boolean) => call<{ confirm_id: string; diff: string[] }>("POST", "/api/live/sender/preview", { on }),

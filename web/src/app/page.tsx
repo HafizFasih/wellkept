@@ -8,6 +8,7 @@ import { Rail } from "@/components/Rail";
 import { SectionIcon } from "@/components/SectionIcon";
 import { Bar, HeadSkeleton, RowsSkeleton } from "@/components/Skeleton";
 import { TopBar } from "@/components/TopBar";
+import { UpdateActions } from "@/components/UpdateActions";
 import { api, ERRORS, type Inventory, type Memory, type Usage } from "@/lib/api";
 import { about, counted, things } from "@/lib/describe";
 import type { Guards } from "@/lib/guards";
@@ -44,6 +45,10 @@ export default function OverviewPage() {
   const [asked, setAsked] = useState(0); // Read again, for the usage
 
   const usage = useWeek(home, asked, ready);
+  const [newer, setNewer] = useState<string | null>(null); // a wellkept that is out: only if the user switched that on
+  useEffect(() => {
+    if (ready) api.updates().then((u) => setNewer(u.newer), () => {});
+  }, [ready, asked]);
 
   const loads = [inv.load, guards.load, chats.load, notes.load];
   const readAll = useCallback((fresh?: unknown) => Promise.all(loads.map((f) => f(fresh))), loads); // eslint-disable-line react-hooks/exhaustive-deps
@@ -107,6 +112,12 @@ export default function OverviewPage() {
                 <CountUp to={things(here)} /> {things(here) === 1 ? "thing" : "things"} {shown.length > 1 ? "across two homes" : `in ${shown[0]?.label ?? "this home"}`}.
               </h1>
               <p className="mt-4 text-lg text-muted">Everything Claude Code is set up with. Read from {shown.map((h) => h.label).join(" and ")}.</p>
+              {newer && (
+                <section aria-label="New version" className="fade-in mt-6 flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border border-line bg-surface px-4 py-3 text-sm">
+                  <p>wellkept {newer} is out.</p>
+                  <UpdateActions version={newer} />
+                </section>
+              )}
 
               <Part id="needs" title="Needs you">
                 {said === "Still looking…" ? (

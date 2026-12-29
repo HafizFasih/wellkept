@@ -17,7 +17,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from fastapi.responses import HTMLResponse
 
-from wellkept import __version__, ccusage, csp, index, own_sound, popup, popup_sender, prefs, procs, reveal, runfile, writes, wsl
+from wellkept import __version__, ccusage, csp, index, own_sound, popup, popup_sender, prefs, procs, reveal, runfile, updates, writes, wsl
 from wellkept import homes as homes_mod
 from wellkept.kept import Kept, Shared
 from wellkept.features import alerts, archive, chat_delete, claude_ai, fork, global_edit, guards, hook_log, inventory, item_delete, live as live_chats, mcp, memory_delete, memory_manager, moved, moved_notes, note_save, own_settings, permissions, repo_memory, retention, sessions, settings_edit, sync, sync_copy, trash as trash_list, usage, watch
@@ -25,7 +25,7 @@ from wellkept.parse.common import no_passwords
 from wellkept.security import Guard, new_token
 
 STATIC = Path(__file__).parent / "static"
-# POSTs that change none of the kept pages. (/api/live/... is wellkept's own popup sound.)
+# POSTs that change none of the kept pages. (/api/live/... is wellkept's own settings.)
 usage_clock = time.time  # tests move it
 USAGE_FRESH = 60  # seconds: opening Usage or Permissions reads new chats when the last read is older
 ONLY_LOOKS = ("/preview", "/reveal", "/text", "/below", "/ping", "/shutdown", "/reindex")
@@ -247,6 +247,7 @@ def create_app(
         # A chat can change for days while the dashboard stays open.
         threading.Thread(target=every, args=(REFRESH_SECONDS, update_copies, closing.wait), daemon=True).start()
         threading.Thread(target=every, args=(alerts.EVERY, slow.look, closing.wait), daemon=True).start()
+        threading.Thread(target=lambda: (_quiet(updates.look), every(updates.EVERY, lambda: _quiet(updates.look), closing.wait)), daemon=True).start()
         if look_for_homes:
             threading.Thread(target=every, args=(LOOK_SECONDS, lambda: _quiet(add_new_homes), closing.wait), daemon=True).start()
 
@@ -368,6 +369,20 @@ def create_app(
         """Show wellkept's own folder in the file manager. Always that one: no path is taken."""
         reveal.launch(runfile.home())
         return {"ok": True}
+
+    class UpdatesSwitch(BaseModel):
+        on: bool
+
+    @app.get("/api/live/updates")
+    def get_updates() -> dict:
+        """What is known about a new wellkept. Asks nobody."""
+        return updates.state()
+
+    @app.post("/api/live/updates")
+    def post_updates(body: UpdatesSwitch) -> dict:
+        """On: asks pypi.org now, then once a day. Off: never again, and what was known is forgotten."""
+        updates.switch(body.on)
+        return updates.state()
 
     @app.get("/api/live/sender")
     def get_sender() -> dict:

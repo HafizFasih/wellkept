@@ -28,7 +28,7 @@ wellkept shows your real `~/.claude`. When you try something that changes files,
 
 - **Reading comes first.** A change to someone's files shows the exact difference, keeps a copy, asks, and can be undone.
 - **Never** open `.credentials.json`. Read `~/.claude.json` only through `parse/claude_json.py`, which leaves the account data out, and never write it.
-- **No network, no telemetry, no AI** inside the tool.
+- **No network, no telemetry, no AI** inside the tool. The one exception is `updates.py`: off until someone switches it on.
 - **Windows and WSL** both have to work.
 - Claude Code's files are internal and change. Read them carefully, and never write a shape you haven't tried on a copy.
 - A fix comes with a test that fails without it.

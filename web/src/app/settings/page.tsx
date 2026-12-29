@@ -8,6 +8,7 @@ import { CHOICES } from "@/lib/theme";
 import { useTheme } from "@/lib/useTheme";
 import { PopupSender } from "@/components/PopupSender";
 import { PopupRow } from "@/components/PopupRow";
+import { UpdateSwitch } from "@/components/UpdateSwitch";
 import { Rail } from "@/components/Rail";
 import { toast } from "@/components/Toast";
 import { PageSkeleton } from "@/components/Skeleton";
@@ -116,6 +117,10 @@ export default function SettingsPage() {
                     ))}
                   </div>
                 </Row>
+              </Group>
+
+              <Group title="New versions">
+                <UpdateSwitch version={s.version} />
               </Group>
 
               <Group title="Your data">

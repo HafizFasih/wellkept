@@ -67,7 +67,7 @@ The **Trash** page shows everything in there in three groups: what was deleted (
 
 | Where | What |
 |---|---|
-| `~/.wellkept/` | The search index, pins, kept chats, the trash, the log, `settings.json` (which popups come, when, and their sounds), and `told.json` (which pinned chats and guards a popup already told you about). The Settings page shows its size. Light or dark is saved in the browser |
+| `~/.wellkept/` | The search index, pins, kept chats, the trash, the log, `settings.json` (which popups come, when, and their sounds; whether to look for a new wellkept), `told.json` (which pinned chats and guards a popup already told you about) and, only if you let it look, `update.json` (the newest version pypi.org named, and when). The Settings page shows its size. Light or dark is saved in the browser |
 | `~/.wellkept/claude-ai/` | Only if you import your claude.ai export on the Chats page: one private file per chat, with keys hidden. wellkept opens only the zips named `conversations-…`; the export's other files (logins, payments, memories, projects) are never opened. Remove them in the same dialog |
 | `~/.wellkept/sounds/<popup>.wav` | Only if you upload your own sound for a popup: wellkept's private copy, at most 5 seconds of it (a longer one fades out). The file you chose is never touched. **Remove** on the Settings page deletes the copy |
 | `C:\Users\<you>\.wellkept\` | `popup-logo-<code>.png`, a small copy of wellkept's logo, written with the first notification or with "Show as wellkept": Windows can only show a picture from a Windows drive. Safe to delete; the next notification writes it again |

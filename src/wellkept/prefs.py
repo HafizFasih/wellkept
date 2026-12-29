@@ -30,6 +30,7 @@ CHOICES = {  # the first is the default
     **{f"popup_{k}": _first(on, ("on", "off")) for k, (on, _) in KINDS.items()},
     **{f"sound_{k}": _first(sound, SOUNDS) for k, (_, sound) in KINDS.items()},
     **{f"after_{k}": minutes for k, minutes in AFTER.items()},
+    "updates": ("off", "on"),  # ask pypi.org for a new wellkept (updates.py)
 }
 _lock = threading.Lock()
 
